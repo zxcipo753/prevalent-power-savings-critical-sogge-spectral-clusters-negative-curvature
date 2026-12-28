@@ -1,0 +1,27 @@
+{
+  "title": "Prevalent power savings for critical spectral clusters in negative curvature",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>On every closed smooth manifold of dimension d ≥ 2, for each sufficiently large finite integer k, prevalent strictly negatively curved C<sup>k</sup> metrics admit τ &gt; 0 such that the spectral projector of √(−Δ<sub>g</sub>) onto [λ − w, λ + w] has L<sup>2</sup> → L<sup>Q</sup> norm at most C<sub>g</sub> λ<sup>1/Q</sup> √w for all large real λ and λ<sup>−τ</sup> ≤ w ≤ 1, where Q = 2(d + 1)/(d − 1). At w = λ<sup>−δ</sup> this saves the power min(δ, τ)/2 for every δ &gt; 0. For each prescribed locally bounded H ≥ 1 with log H = o(log λ), a prevalent set of smooth metrics satisfies the same estimate down to w = 1/H(λ). For each prescribed smooth metric of strictly negative curvature we recover the logarithmic gain (log λ)<sup>−1/2</sup> on polynomial windows. A fixed power in either smooth setting remains open. The bounds apply to the entire spectral subspace and extend to every q &gt; 2 with the corresponding Sogge exponent. The proof combines angular localization at one endpoint of the wave kernel with a weighted count of geodesic segments whose projected images nearly coincide.</p>",
+  "keywords": [
+    "spectral clusters",
+    "Sogge estimates",
+    "negative sectional curvature",
+    "prevalence",
+    "wave kernel",
+    "geodesic concentration"
+  ]
+}
