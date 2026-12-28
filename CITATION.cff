@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 message: "Please cite the preprint identified in preferred-citation when using these results or the companion verification program."
 type: software
 title: "Prevalent power savings for critical spectral clusters in negative curvature"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/prevalent-power-savings-critical-sogge-spectral-clusters-negative-curvature"
 authors:
@@ -17,6 +17,7 @@ preferred-citation:
   type: article
   title: "Prevalent power savings for critical spectral clusters in negative curvature"
   year: 2026
+  doi: "10.5281/zenodo.25727971"
   date-released: "2026-12-29"
   authors:
     - family-names: "Peng"

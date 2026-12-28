@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "creators": [
     {
@@ -15,13 +15,15 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On every closed smooth manifold of dimension d ≥ 2, for each sufficiently large finite integer k, prevalent strictly negatively curved C<sup>k</sup> metrics admit τ &gt; 0 such that the spectral projector of √(−Δ<sub>g</sub>) onto [λ − w, λ + w] has L<sup>2</sup> → L<sup>Q</sup> norm at most C<sub>g</sub> λ<sup>1/Q</sup> √w for all large real λ and λ<sup>−τ</sup> ≤ w ≤ 1, where Q = 2(d + 1)/(d − 1). At w = λ<sup>−δ</sup> this saves the power min(δ, τ)/2 for every δ &gt; 0. For each prescribed locally bounded H ≥ 1 with log H = o(log λ), a prevalent set of smooth metrics satisfies the same estimate down to w = 1/H(λ). For each prescribed smooth metric of strictly negative curvature we recover the logarithmic gain (log λ)<sup>−1/2</sup> on polynomial windows. A fixed power in either smooth setting remains open. The bounds apply to the entire spectral subspace and extend to every q &gt; 2 with the corresponding Sogge exponent. The proof combines angular localization at one endpoint of the wave kernel with a weighted count of geodesic segments whose projected images nearly coincide.</p>",
+  "description": "<p>Let Q = 2(d + 1)/(d − 1). For every sufficiently large finite integer k, prevalent strictly negatively curved C<sup>k</sup> metrics on a closed d-manifold satisfy the sharp square-root width bound C<sub>g</sub> λ<sup>1/Q</sup> √w for the L<sup>2</sup> to L<sup>Q</sup> spectral projection of √(−Δ<sub>g</sub>) on [λ − w, λ + w]. The estimate holds for all large real centers and λ<sup>−τ<sub>k</sub></sup> ≤ w ≤ 1 with τ<sub>k</sub> = 10<sup>−10</sup>/k, independent of curvature pinching. Measuring geodesic segments by their volume expansion preserves a directional gain in moments of arbitrary fixed order.</p><p>In smooth prevalence the estimate holds down to each prescribed width 1/H(λ) with H ≥ 1 locally bounded and log H = o(log λ). For compact smooth families an entropy estimate gives exponential growth of the sum of absolute values of individually averaged moment terms at sufficiently short polynomial times. A fixed power on full polynomial windows remains open for smooth prevalence and for general prescribed smooth metrics.</p><p>On compact real hyperbolic surfaces and three-manifolds a signed wave kernel estimate through (1 + ε<sub>X</sub>) log λ gives an explicit logarithmic bound for the local spectral function. On specified Hecke subspaces of compact quaternion quotients the critical norm admits a power saving even in a unit window. These subspaces can contain entire joint eigenspaces with unrestricted multiplicities.</p>",
   "keywords": [
     "spectral clusters",
     "Sogge estimates",
     "negative sectional curvature",
     "prevalence",
     "wave kernel",
-    "geodesic concentration"
+    "geodesic concentration",
+    "hyperbolic manifolds",
+    "Hecke operators"
   ]
 }

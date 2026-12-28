@@ -29,26 +29,30 @@ in negative curvature}
 \maketitle
 \vspace{-1.0em}
 \begin{abstract}
-On every closed smooth manifold of dimension \(d\ge2\), for each
-sufficiently large finite integer \(k\), prevalent strictly negatively
-curved \(C^k\) metrics admit \(\tau>0\) such that the spectral projector
-of \(\sqrt{-\Delta_g}\) onto \([\lambda-w,\lambda+w]\) has
-\(L^2\to L^Q\) norm at most \(C_g\lambda^{1/Q}\sqrt w\) for all large
-real \(\lambda\) and \(\lambda^{-\tau}\le w\le1\), where
-\(Q=2(d+1)/(d-1)\).
-At \(w=\lambda^{-\delta}\) this saves the power
-\(\min(\delta,\tau)/2\) for every \(\delta>0\).
-For each prescribed locally bounded \(H\ge1\) with
-\(\log H=o(\log\lambda)\), a prevalent set of smooth metrics satisfies
-the same estimate down to \(w=1/H(\lambda)\).
-For each prescribed smooth metric of strictly negative curvature we
-recover the logarithmic gain \((\log\lambda)^{-1/2}\) on polynomial
-windows. A fixed power in either smooth setting remains open.
-The bounds apply to the entire spectral subspace and extend to every
-\(q>2\) with the corresponding Sogge exponent.
-The proof combines angular localization at one endpoint of the wave
-kernel with a weighted count of geodesic segments whose projected
-images nearly coincide.
+Fix a closed smooth manifold of dimension \(d\ge2\) and put
+\(Q=2(d+1)/(d-1)\). For each sufficiently large finite \(k\),
+prevalent strictly negatively curved \(C^k\) metrics satisfy,
+at every sufficiently large real center~\(\lambda\),
+\[
+ \|\mathbf 1_{[\lambda-w,\lambda+w]}(\sqrt{-\Delta_g})\|_{2\to Q}
+ \le C_g\lambda^{1/Q}\sqrt w,\qquad
+ \lambda^{-\tau_k}\le w\le1,\quad \tau_k=\frac{10^{-10}}{k}.
+\]
+The exponent is independent of curvature pinching. We measure each
+geodesic segment by its volume expansion and retain a directional
+gain in moments of arbitrary fixed order. The bound extends with the
+Sogge exponent uniformly on each fixed range \(q_0\le q\le\infty\),
+\(q_0>2\), allowing the duration exponent to depend on \(q_0\) near \(2\).
+For smooth prevalence the lower width can be any prescribed
+\(1/H(\lambda)\) with \(H\ge1\) locally bounded and
+\(\log H=o(\log\lambda)\). An entropy argument explains why summing
+absolute values after termwise averaging fails at polynomial times.
+On compact real hyperbolic surfaces and three-manifolds we obtain
+cancellation up to \((1+\varepsilon_X)\log\lambda\) and a local
+spectral bound with an explicit constant. On specified Hecke
+subspaces of quaternion quotients we obtain a power saving even
+in a unit window. A fixed power on full polynomial windows remains open
+both for smooth prevalence and for arbitrary prescribed smooth metrics.
 \end{abstract}
 
 \section{Introduction}\label{sec1}
@@ -78,7 +82,8 @@ For a narrow spectral band, the size of the subspace and the
 concentration of its vectors are different questions. For example,
 integrating the diagonal of the projector counts the frequencies.
 Evaluating the diagonal at a point gives the squared norm of point
-evaluation on the subspace. Concentration along a geodesic also depends on how values at different points reinforce one another. At \(Q\), concentration in a ball of radius
+evaluation on the subspace. Concentration along a geodesic also depends on how values at
+different points reinforce one another. At \(Q\), concentration in a ball of radius
 \(\lambda^{-1}\) and concentration along a geodesic of length one
 give the same exponent. Section~\ref{sec11} gives a local construction
 interpolating between these two examples.
@@ -90,13 +95,21 @@ at \(Q\) on windows of width \(1/\log\lambda\). Under strictly
 negative sectional curvature, Huang and Sogge \cite[Theorem~1.1, (1.10)]{HS} obtain the factor
 \((\log\lambda)^{-1/2}\) relative to \(\lambda^{s(q)}\) for
 \(2<q\le Q\) on intervals
-\([\lambda,\lambda+(\log\lambda)^{-1}]\). Containment gives the same
-gain on any smaller interval. To continue gaining as the interval
-shrinks, we estimate waves at times beyond a small multiple of
-\(\log\lambda\). The number of geodesic segments joining two points
-can then exceed every power of the frequency. We average their
-phases under perturbations of the metric and obtain estimates for a
-single metric at all sufficiently large frequencies.
+\([\lambda,\lambda+(\log\lambda)^{-1}]\). Applying the critical
+bound to the even powers of \(P_g\) on this same subspace and using
+the rescaled elliptic estimate in Section~\ref{sec2} extends the gain
+to \(Q<q\le\infty\). Zhang \cite[Theorem~1.3]{Zhang} proves the full
+range for smooth Anosov geodesic flows. A smaller interval inherits
+the estimate by moving the left endpoint before using containment.
+
+An alternative way to gain a power is to change the operator at
+each semiclassical scale. Ingremeau and Vogel
+\cite[Theorem~2.8 and Remark~2.9]{IV} obtain an \(L^\infty\) gain
+with overwhelming probability for random unitary conjugates of the
+semiclassical Laplacian, including clusters of energy width \(O(h)\).
+Our question concerns the critical norm for the Laplacian of one
+metric at all large frequencies. It requires control of directional
+concentration as well as point evaluation.
 
 \subsection{Statements and quantifiers}
 Write \(\mathcal V^k=C^k(M,S^2T^*M)\), with the Fr\'echet topology
@@ -115,24 +128,30 @@ For each fixed translate and scale a single draw works for all the
 windows in the conclusion. Taking \(c\) small gives examples in every
 neighborhood of every metric in \(\mathcal G^k\).
 
-\begin{mainthm}[Finite differentiability]\label{thmA}
-For each sufficiently large finite integer \(k\), prevalently in
-\(\mathcal G^k\), for every \(2<q_0<Q\) there exist
-\(\tau=\tau(g,k,q_0)>0\) and \(C=C(g,k,q_0)\) such that for all
-sufficiently large real \(\lambda\),
+\begin{mainthm}[A uniform power]\label{thmA}
+Set \(q_*=(2+Q)/2\) and \(\tau_k=10^{-10}/k\).
+For every finite integer \(k\ge k_0(d)\), prevalently in
+\(\mathcal G^k\), the following holds for all sufficiently large
+real \(\lambda\).
 \begin{equation}\label{eq1}
- \|E_g(\lambda,w)\|_{2\to q}\le C\lambda^{s(q)}\sqrt w
- \qquad(\lambda^{-\tau}\le w\le1,\quad q_0\le q\le\infty).
+ \|E_g(\lambda,w)\|_{2\to q}\le C_g\lambda^{s(q)}\sqrt w
+ \qquad(\lambda^{-\tau_k}\le w\le1,\quad q_*\le q\le\infty).
 \end{equation}
-In particular, for each \(\delta>0\),
+In particular, for every \(\delta>0\),
 \[
  \|E_g(\lambda,\lambda^{-\delta})\|_{2\to Q}
- \le C\lambda^{1/Q-\min(\delta,\tau)/2}.
+ \le C_g\lambda^{1/Q-\min(\delta,\tau_k)/2}.
 \]
+For each \(2<q_0<q_*\) the full square root holds down to
+\(q_0\) with a possibly smaller exponent
+\(\tau(k,d,q_0)>0\) and a constant depending also on \(q_0\).
+One may keep \(\tau_k\) if \(k\ge k_0(d,q_0)\).
 \end{mainthm}
 
-The last assertion uses inclusion of subspaces when \(\delta>\tau\).
-For example, with \(\eta=\min(\delta,\tau)/2\) the bounds in dimension
+No common curvature pinching bound is imposed. The constant and
+starting frequency can depend on the metric. The last estimate at
+\(Q\) uses inclusion of subspaces when \(\delta>\tau_k\).
+For example, with \(\eta=\min(\delta,\tau_k)/2\) the bounds in dimension
 two at \(q=6\) and in dimension three at \(q=4\) are respectively
 \(C\lambda^{1/6-\eta}\) and \(C\lambda^{1/4-\eta}\). In dimension
 three the upper branch gives \(C\lambda^{1/2-\eta}\) at \(q=6\).
@@ -155,7 +174,15 @@ For example \(H(\lambda)=\exp(\log\lambda/\log\log\lambda)\) for
 large \(\lambda\) gives a saving stronger than any fixed inverse power
 of \(\log\lambda\). No monotonicity is required.
 
-\begin{mainthm}[Prescribed metric]\label{thmC}
+One law and exceptional set suffice for any \emph{prescribed
+countable family} \(H_j\). Choose \(L_m\uparrow\infty\) so that
+\(H_j(x)\le x^{1/m}\) for \(x\ge L_m\) and \(j\le m\).
+Use the maximum of the first \(m\) functions on
+\([L_m,L_{m+1})\), and one below \(L_1\). This locally bounded
+subpower envelope eventually dominates each \(H_j\), so the
+assertion follows from Theorem~\ref{thmB} by restriction of widths.
+
+\begin{proposition}[Logarithmic benchmark]\label{baseline}
 For every \(g\in\mathcal G^\infty\), every \(\delta>0\) and every
 \(2<q\le\infty\), one has for all sufficiently large real \(\lambda\)
 \[
@@ -164,17 +191,50 @@ For every \(g\in\mathcal G^\infty\), every \(\delta>0\) and every
 \]
 The estimate also holds for every \(g\in\mathcal G^k\) with \(k\)
 sufficiently large and finite.
-\end{mainthm}
+\end{proposition}
 
-In the smooth case the stated interval is contained in the interval
-of \cite[Theorem~1.1]{HS} starting at \(\lambda-\lambda^{-\delta}\)
-once \(\lambda\) is large enough depending on \(\delta\).
-The argument below gives the full range, including finite regularity,
-by stopping at logarithmic time. A fixed power on polynomial windows
-remains open both for prevalent smooth metrics and for arbitrary
-prescribed smooth metrics. Section~\ref{sec12} explains the difference
-between the two topologies and proves an obstruction to termwise
-estimates of moments for shrinking smooth perturbations.
+In the smooth case the interval is contained in the one of
+\cite[Theorem~1.1]{HS} starting at \(\lambda-\lambda^{-\delta}\)
+for all sufficiently large \(\lambda\). Section~\ref{sec9} also
+proves the benchmark at finite regularity. A fixed power for
+prevalent smooth metrics or for every prescribed smooth metric
+remains open. Section~\ref{sec12} explains the change of topology
+and the obstruction to taking absolute values in the moment expansion.
+
+\paragraph{Two results for prescribed quotients.}
+On a compact real hyperbolic \(X\) of curvature \(-1\), \(d=2,3\),
+Theorem~\ref{thmC} estimates a frequency-localized wave kernel with
+both endpoints fixed through \((1+\varepsilon_X)\log\lambda\),
+beyond the time at which counting absolute values loses the gain.
+For instance, in dimension three and for every \(\delta>0\),
+\[
+ \limsup_{\lambda\to\infty}\frac{\log\lambda}{\lambda^2}
+ \sup_x E_g(\lambda,\lambda^{-\delta})(x,x)
+ \le \frac{1}{\pi(1+\varepsilon_X)} .
+\]
+This is a logarithmic improvement. Theorem~\ref{thmD} gives a
+different conclusion on the compact quaternion quotients of
+Section~\ref{sec16}. Even for \(w=1\), every unit vector in the
+span of at most \(P_0^{1-\epsilon}\) joint Hecke patterns satisfies
+\(\|u\|_Q\lesssim_\eta\lambda^{1/Q-\eta}\) for
+\(0<\eta<\epsilon\beta_d/(200b_F)\). Here \(0<\epsilon\le1\),
+\(\beta_2=1/3,\ \beta_3=1/8\), \(b_F=[F\bar F:F]\), and \(P_0\)
+counts a specified set of split primes. No bound on the multiplicity
+of any one pattern is needed. Section~\ref{sec17} gives a further
+criterion in terms of the dimension spanned by the prime eigenvalue
+vectors. Neither restriction is known here for the whole window.
+
+Two comparisons clarify the arithmetic hypothesis. For individual
+Hecke--Maass forms on compact arithmetic congruence surfaces,
+Hou and Huang \cite[Theorem~1.1]{HH} prove the stronger
+\(L^6\) exponent \(5/36+\varepsilon\). In dimension three,
+Gao, Wu and Xi \cite[Theorem~1.2 and Corollary~1.1]{GWX} give a
+microlocal spectral projector estimate and deduce power gains for
+Hecke--Maass forms in their setting for \(2<q<4\).
+Here we reach \(q=4\) in dimension three and estimate joint
+spans across different Laplace frequencies. Summing individual
+eigenfunction estimates by Cauchy--Schwarz would generally lose
+the square root of the dimension of the span.
 
 \paragraph{Transfer of a critical gain.}
 On a common window \(0<w\le1\), a bound
@@ -195,20 +255,41 @@ windows. The full square root in \eqref{eq1} below \(Q\) uses the
 additional angular estimates, and the admissible \(\tau\) can decrease
 as \(q_0\) approaches \(2\).
 
-\subsection{How the kernel estimates enter}
-Our earlier work on the Weyl remainder \cite{PW} concerns a scalar
-counting function. We develop here the fixed-endpoint construction
-and the counting of nearly coincident paths needed for spectral
-projections. We give all the long-time and perturbation arguments
-below. No estimate for the Weyl remainder is used.
+\subsection{Relation to earlier counting arguments}
 
-The main difficulty is the size of the gain needed from a signed
-kernel. Write \(T=1/w\). We majorize the projection by a positive
-spectral multiplier and split its wave integral at a short fixed time
-and at \(S=s_*\log\lambda\). On the last time interval an unrestricted
-bound of size \(\lambda^{p+\kappa}\), with small \(\kappa>0\), suffices
-on the set where the output is unusually large. On its complement we
-use the bilinear estimate of Blair and Sogge \cite[Theorem~3.3]{BS}
+Our Weyl remainder paper \cite{PW} already constructs a wave
+expansion with two fixed endpoints. We use its interior Hessian
+and determinant formulas, the complex neighborhoods stable under
+restriction to prefixes, and the growing transport truncation with
+a remainder summed over lifts. With the numbering of
+\href{https://doi.org/10.5281/zenodo.25726366}{the original deposit
+(doi:10.5281/zenodo.25726366)},
+Lemma~7 compares weighted lists of one or two rays in a common
+length shell, with separately prescribed endpoints in every slot.
+Proposition~8 gives common length records and a fourth-moment
+obstruction for shrinking smooth perturbations. The uniform
+Weyl estimate in \cite[Theorem~F and Section~5]{PW} already
+uses transverse expansion to treat variable lengths without a
+common pinching bound for lists of size at most two. Theorem~O of
+\cite{PW} treats common length records on fixed compact smooth
+families. Section~\ref{sec12.2} identifies the role of those
+records here.
+
+The four-ray deletion argument and pointwise fourth moments also
+occur in \cite{PWsuper}. Higher moments for unweighted arcs at
+logarithmic distances were used to cover both endpoints in
+\cite[Section~3]{PWorb}. A scalar counting bound alone does not
+control the norm of a projection. Here the comparison retains a directional square-sum
+gain at each fixed list size. We use that gain to control a small
+set of angular pieces selected separately for each spectral vector.
+We include the arguments and use no Weyl remainder estimate.
+
+\subsection{How the kernel estimates enter}
+Write \(T=1/w\). We majorize the projection by a positive
+multiplier and divide its wave integral into dyadic time intervals.
+An unrestricted kernel bound of size \(\lambda^{p+\kappa}\), with
+small \(\kappa>0\), suffices where the output is unusually large.
+On its complement we use the bilinear estimate of Blair and Sogge \cite[Theorem~3.3]{BS}
 for products with separated directions. The other products require
 a gain over \(\lambda^p\) only after localizing the kernel in direction
 at \emph{one} endpoint. Indeed only a small number of directional
@@ -230,6 +311,16 @@ cancellation. Sections~\ref{sec7}--\ref{sec9} prove the moment bounds
 and transfer them to the original metric. Section~\ref{sec10}
 formulates the remaining problem for a prescribed metric in terms of
 signed quadratic forms.
+
+A cutoff in ordinary time would compare the fastest separation of
+nearby rays with the slowest volume growth. Following the expansion argument of \cite{PW}, we
+assign each ray an additive length comparable, up to bounded additive error,
+to the logarithm of its polar Jacobian. The same quantity controls
+propagation of direction errors and the price of deleting a repeated
+interval in the squared weights. To keep the exponent uniform we use the symmetrized
+limiting Riccati trace for this length, while recording the
+start of each matched piece in ordinary time. We split the rays only in pointwise kernel estimates,
+keeping the entire dyadic multiplier for interpolation in \(L^2\).
 
 We work on one connected component. For finitely many components take
 products of the laws and minima of the exponents, and use
@@ -261,16 +352,17 @@ For \(1\le T\le\Lambda^{\tau_0}\), with \(\tau_0\) small, put
 \end{equation}
 It majorizes \(E=E_{G'}(\nu,1/T)\) in quadratic form order. Take an even Gevrey cutoff
 of order two \(\chi\) equal to one on \([-1,1]\), zero outside \((-2,2)\). Fix \(t_0>0\)
-much smaller than the injectivity radius and 1. Put \(S=s_*\log\Lambda\), \(s_*>0\)
-sufficiently small. Split \eqref{eq2} into \(A_0,A_{\mathrm{mid}},A_{\mathrm{long}}\)
-with factors
+much smaller than the injectivity radius and 1. Let \(A_0\)
+use the factor \(\chi(t/t_0)\). For \(R=2^i t_0\), \(i\ge0\), use
+\(\chi(t/(2R))-\chi(t/R)\) in the multiplier \(K_R\). Then
 \[
- \chi(t/t_0),\qquad \chi(t/S)-\chi(t/t_0),\qquad 1-\chi(t/S).
+ A_T=A_0+\sum_{R<T}K_R,\qquad
+ \|K_R\|_{2\to2}\lesssim R/T .
 \]
-Use a bounded-overlap smooth dyadic subdivision of the middle part with \(R\le t\le4R\),
-\(t_0/4\le R\le2S\), denoted \(M_R\). It can be obtained by differences of dilates of
-\(\chi\). These multipliers have \(2\to2\) bounds \(C R/T\), and \(A_{\mathrm{long}}\)
-has bound \(C\).
+Each piece has time support in \([R,4R]\cap[0,T]\). For the
+separate tests in Sections~\ref{sec10} and~\ref{sec12} we also
+use \(A_{\mathrm{long}}\) with factor \(1-\chi(t/S)\), where
+\(S=s_*\log\Lambda\) and \(s_*>0\) may depend on the geometry.
 
 Use a fixed finite atlas with smaller boxes and buffers. In local coordinates
 \(x=(t',y)\in\mathbb R\times\mathbb R^n\), let \(\theta=\Lambda^{-\sigma}\) with a small
@@ -287,24 +379,29 @@ interval and tangential ball of radius \(C\theta\) centered within \(\sqrt n\the
 kernels below refer to the supremum on both variables, with the first variable interior
 for a chart multiplier.
 
-\begin{proposition}[One endpoint suffices]\label{crit}
-Fix \(2<q_0<Q\). For the analytic approximations in Section~\ref{sec5} assume the
-long-time kernels satisfy
+The angular operators \(B_I\) of Section~\ref{sec3} use the metric
+\(G'\). Their counterparts \(B_I^0\) use the same patch and masks
+with a reference metric \(G\) within \(O(\Lambda^{-1/10})\) of
+\(G'\) in the required fixed jets. Adjoint operators use metric
+volume on the input space and coordinate measure on the output.
+Freezing these symbols will let us average over metrics without
+differentiating the angular cutoffs.
+
+\begin{proposition}[Dyadic kernel criterion]\label{crit}
+Fix \(2<q_0<Q\), and choose \(\kappa,\sigma\) subject to all the
+smallness conditions of Sections~\ref{sec3} and~\ref{sec4}.
+Suppose that
 \begin{equation}\label{eq3}
- \|A_{\mathrm{long}}(x,z)\|_\infty\le C\Lambda^{p+\kappa},\qquad
- \sup_\zeta\|(\Pi_\zeta A_{\mathrm{long}})(x,z)\|_\infty\le C\Lambda^{p-\mu}
+ \sup_{R<T}\|K_R(x,z)\|_\infty\le C\Lambda^{p+\kappa}
 \end{equation}
-in all chart orientations used below, for some \(\mu>0\) and sufficiently small
-\(\kappa>0\). Then, decreasing the allowable upper exponent of \(T\) depending on
-\(\mu,q_0\) and the geometry, we have
+and that \eqref{eq10} holds for some \(0<\mu<1/100\).
+For \(T\le\Lambda^\tau\) with \(\tau>0\) sufficiently small
+depending only on the displayed powers, \(d\) and \(q_0\), we have
 \begin{equation}\label{eq4}
        \|E\|_{2\to q}\lesssim \Lambda^{s(q)}T^{-1/2}
                       \qquad(q_0\le q\le\infty).
 \end{equation}
-When \(T\le S\), \eqref{eq3} is automatic. \end{proposition}
-
-Sections~\ref{sec3}--\ref{sec4} prove the criterion, using the intermediate-time bounds
-proved in Section~\ref{sec6.3}.
+\end{proposition}
 
 \paragraph{The upper branch.} We use a simple observation also valid in finite
 regularity. If the \(Q\) estimate is known, then the same bound multiplied by
@@ -337,7 +434,7 @@ Fix
  \end{gathered}
 \]
 Choose \(\sigma>0\) sufficiently small in terms of these numbers and \(d\), below
-\(1/100\). The choice precedes \(s_*,\mu\) and the time exponent. A sufficiently small
+\(1/(100n)\). The choice precedes \(\mu\) and the time exponent. A sufficiently small
 \(\sigma\) absorbs a finite number of losses \(\theta^{-C(d)}\).
 
 \subsection{Representation and square summation}\label{sec3.1}
@@ -574,123 +671,108 @@ this section depends on the moment order or the duration \(T\).
 
 \section{From the two kernel bounds to the spectral estimate}\label{sec4}
 
-The pointwise matrix estimate below accounts for the time interval
-on which neighboring rays can still be followed individually.
-We prove it in Section~\ref{sec6.3}.
+We first state the matrix hypothesis. The exponential decay will
+be summed in ordinary time, while the second term will pay for the
+longer durations. This distinction allows the decay rate to depend
+on the geometry without entering the final power.
 
-\begin{lemma}[Intermediate times]\label{mid} For \(S=s_*\log\Lambda\) with sufficiently
-small \(s_*>0\) and \(M_R\) as in Section~\ref{sec2},
+For every subset \(\mathcal J\) of indices of cardinality at most \(\Lambda^{\mu/2}\), suppose that pointwise for \(2\le v\le\infty\)
 \begin{equation}\label{eq10}
- \begin{aligned}
- \|A_{\mathrm{mid}}(x,z)\|_\infty&\lesssim\Lambda^{p+\kappa},\\
- \|[(B_I M_R B_J^*)(x,z)]_{I,J}\|_{\ell^{v'}\to\ell^v}
-      &\lesssim \frac{\Lambda^p}{T}(1+R)^C e^{-cR},
-           \quad 2\le v\le\infty .
- \end{aligned}
+ \|[(B_I^0 K_R (B_J^0)^*)(x,z)]_{I,J\in\mathcal J}\|_{\ell^{v'}\to\ell^v}
+ \lesssim \frac{\Lambda^p}{T}
+       \big[C(1+R)^C e^{-c_g R}+\Lambda^{-\mu/2}\big].
 \end{equation}
-Adjoints use the actual volume in the input and the chosen chart measure in the output.
-Smooth density factors in the kernels are harmless. The matrix estimate holds pointwise
-before either spatial integration.
-\end{lemma}
+Only positivity of \(c_g\) is required.
 
-\paragraph{Short and intermediate times.}
-For any subset \(\mathcal J\) use \(\mathcal B u=(B_Iu)_{I\in\mathcal J}\). The short operator satisfies
+\paragraph{Freezing the angular operators.} For the replacement by the reference metric we have
+\[
+ \|B_I-B_I^0\|_{L^q\to L^q}\le C\Lambda^{-1/10}\theta^{-C_d}
+                        \le C\Lambda^{-1/16}.
+\]
+Indeed interpolate the metrics along the segment. Differentiate the short characteristic
+equations and their inverse, then the left symbol through finitely many frequency derivatives.
+The derivative in the metric parameter has the displayed small factor by the short ODE. The
+compact frequency kernel integral test gives the bound. Require also \(n\sigma<1/100\). For a
+unit vector in a unit band, summing the replacement errors, by \eqref{eq5}--\eqref{eq8}, costs
+\(O(\Lambda^{s(q)-1/20})\). The square estimates \eqref{eq7} and \eqref{eq8} hold with
+superscript zero, using the replacement and \eqref{eq5}--\eqref{eq8} also with \(J_0\).
+
+For any subset \(\mathcal J\) use \(\mathcal B u=(B_I^0u)_{I\in\mathcal J}\). The short operator satisfies
 \begin{equation}\label{eq11}
  \|\mathcal B A_0\mathcal B^*\|_{Y_q^*\to Y_q}
        \lesssim T^{-1}\Lambda^{2s(q)},\qquad 2<q\le Q .
 \end{equation}
-The same estimate holds for \(BA_0B^*:L^{q\prime}\to L^q\). Indeed the short multiplier
-is \(O_N(T^{-1}\langle\nu-\mu'\rangle^{-N})\) at frequency \(\mu'\ge0\) by integration
-by parts. Apply \eqref{eq8} to each unit bin with
-\(J_0=2+\mathrm{dist}(\nu,\text{bin})\) up to frequency \(5\Lambda\), and sum the bounds
-for \(\mathcal B|A_0|^{1/2}\). Here \(\|(\cdot)\|_{Y_q}\le\|(\cdot)\|_{\ell^2 L^q}\).
-Above that frequency the kernel bounds in \eqref{eq7} give a crude polynomial bound on
-the whole operator \(\mathcal B:L^2\to Y_q\), enough by multiplier decay. Factor through
-\(L^2\) inserting the sign of \(A_0\) to prove \eqref{eq11}.
+The scalar analogue holds for \(B A_0 B^*:L^{q'}\to L^q\). Indeed the short multiplier is
+\(O_N(T^{-1}\langle\nu-\mu'\rangle^{-N})\) at frequency \(\mu'\ge0\) by integration by parts.
+Apply \eqref{eq8} to each unit bin with \(J_0=2+\mathrm{dist}(\nu,\text{bin})\) up to frequency
+\(5\Lambda\), and sum the bounds for \(\mathcal B|A_0|^{1/2}\). Here
+\(\|(\cdot)\|_{Y_q}\le\|(\cdot)\|_{\ell^2 L^q}\). Above that frequency the kernel bounds in
+\eqref{eq7} give a crude polynomial bound on the whole operator \(\mathcal B:L^2\to Y_q\),
+enough by multiplier decay. Factor through \(L^2\) inserting the sign of \(A_0\) to prove
+\eqref{eq11}.
 
 Let \(b_q=2/q\). Use \eqref{eq10} as an \(L^1(\ell^{v'})\to L^\infty(\ell^v)\) bound and
 interpolate with the \(L^2(\ell^2)\) bound \(CR/T\) from \eqref{eq7}. Choose
-\(1/v=(1/s_q-b_q/2)/(1-b_q)\), which is zero for \(q\le4\) and lies in \([0,1/2]\) also
-for \(4<q\le6\). The interpolation weight on \(L^2(\ell^2)\) is \(b_q\). Since
-\(p(1-b_q)=2s(q)\), summing the exponentially decaying bounds proves \eqref{eq11} with
-\(A_{\mathrm{mid}}\). The constants are bounded for \(q\) in a fixed compact subinterval
-of \((2,Q]\).
-
-\paragraph{Long times on selected directions.}
-A left symbol of \(B_I\) at fixed \(x\) is supported where one of the multipliers
-\(\Pi_\zeta\) equals one. Applying that multiplier first leaves the same value at \(x\),
-up to an arbitrarily small fixed power error from the spatial buffers. Indeed for uncut
-left quantization this is the Fourier multiplication identity at that \(x\). The tail of
-\eqref{eq7} across a fixed gap beats any required fixed power. A crude polynomial bound
-for the actual kernel suffices there, as in Section~\ref{sec6}. Thus \eqref{eq3} implies
-\[
- \sup_{I,J,x,z}|(B_I A_{\mathrm{long}} B_J^*)(x,z)|\lesssim \Lambda^{p-\mu}.
-\]
-Here the right factor uses the uniform kernel integrals of \eqref{eq7}. For
-\(N_1=|\mathcal J|\ge1\) interpolation of the entry bounds with the \(L^2(\ell^2)\)
-bound gives
+\(1/v=(1/s_q-b_q/2)/(1-b_q)\), which is zero for \(q\le4\) and lies in \([0,1/2]\) also for
+\(4<q\le6\). The interpolation weight on \(L^2(\ell^2)\) is \(b_q\).
+Since \(p(1-b_q)=2s(q)\), we obtain
 \begin{equation}\label{eq12}
- \|\mathcal B A_{\mathrm{long}}\mathcal B^*\|_{Y_q^*\to Y_q}
- \lesssim \Lambda^{2s(q)}\big(N_1\Lambda^{-\mu}\big)^{1-b_q}.
+ \sum_{R<T}\|\mathcal B K_R\mathcal B^*\|_{Y_q^*\to Y_q}
+ \lesssim \frac{\Lambda^{2s(q)}}{T}
+      (C_{g,q_0}+T^{b_q}\Lambda^{-(1-b_q)\mu/2}).
 \end{equation}
-Indeed, the norm from \(\ell^{v'}\) to \(\ell^v\) of an \(N_1\)
-by \(N_1\) matrix is bounded by \(N_1^{2/v}\) times its maximum
-entry in modulus, and \(2/v\le1\).
+Here and in \eqref{eq11} the vector operator uses the reference symbols. The last factor is
+bounded for duration exponent strictly below \((1-2/q_0)\mu/2\).
 
-For a given unit cluster vector and \(q\), select just those \(I\) with
-\(\|V_I\|_q>\Lambda^{s(q)-c_1}\), where \(0<c_1<\mu/8\). By \eqref{eq8} there are at
-most \(C\Lambda^{2c_1}\) of them. Equations \eqref{eq11}--\eqref{eq12} cost at most
-\(C\Lambda^{2s(q)}/T\) for \(T\le\Lambda^\tau\) with \(\tau<(1-b_q)(\mu-2c_1)\). For any
-dual vector \(f_0\),
+\paragraph{Selecting directions.} For a given unit cluster vector and \(q\), select just those
+\(I\) with \(\|V_I\|_q>\Lambda^{s(q)-c_1}\), where \(0<c_1<\mu/8\). By \eqref{eq8} there are at
+most \(C\Lambda^{2c_1}\) of them.
+Their number is below \(\Lambda^{\mu/2}\) eventually. Equations \eqref{eq11}--\eqref{eq12} cost at most \(C\Lambda^{2s(q)}/T\).
+For any dual vector \(f_0\),
 \[
  \|E\mathcal B^* f_0\|_2^2\le
              \langle \mathcal B A_T\mathcal B^* f_0,f_0\rangle .
 \]
-Duality bounds the selected output in \(Y_q\) by \(C\Lambda^{s(q)}/\sqrt T\). This works
-for every subset of the indicated size, so selection using \(u\) is legitimate. For the
-remaining indices use \(s_q\le q\) and \eqref{eq8} to get
+Duality and the replacement error bound the selected output in \(Y_q\) by
+\(C\Lambda^{s(q)}/\sqrt T\). This works for every subset of the indicated size, so selection
+using \(u\) is legitimate. For the remaining indices use \(s_q\le q\) and \eqref{eq8} to get
 \[
- \|(V_I)_{\mathrm{rem}}\|_{Y_q}
- \le\left(\sum_{\mathrm{rem}}\|V_I\|_q^{s_q}\right)^{1/s_q}
+ \|(V_I)_{\mathrm{remaining}}\|_{Y_q}
+ \le\left(\sum_{\mathrm{remaining}}\|V_I\|_q^{s_q}\right)^{1/s_q}
  \lesssim \Lambda^{s(q)-c_1(1-2/s_q)} .
 \]
-Taking \(\tau<2c_1(1-2/s_q)\) proves the desired bound for the whole vector, hence
-\(\|N\|_{q/2}\lesssim\Lambda^{2s(q)}/T\) by \eqref{eq9}.
+Taking the duration exponent \(\tau<2c_1(1-2/s_q)\) proves the desired bound for the whole
+vector, hence \(\|N\|_{q/2}\lesssim\Lambda^{2s(q)}/T\) by \eqref{eq9}.
 
-\paragraph{The separated products below the critical exponent.}
-At any fixed \(2<q\le2\ell\), interpolate the \(L^1,L^\ell\) estimates on \(F\) in
-\eqref{eq9}. There is a strict power margin below \(2s(q)\) since at \(\ell\) the margin
-is \(D/\ell-\omega>0\) and both lines are affine in \(2/q\). Decrease \(\tau\)
-accordingly. This proves \eqref{eq4} at such \(q\) after summing \eqref{eq5}.
+At any fixed \(2<q\le2\ell\), interpolate the \(L^1,L^\ell\) estimates on \(F\) in \eqref{eq9}.
+There is a strict power margin below \(2s(q)\) since at \(\ell\) the margin is
+\(D/\ell-\omega>0\) and both lines are affine in \(2/q\). Decrease \(\tau\) accordingly. This
+proves \eqref{eq4} at such \(q\) after summing \eqref{eq5}.
 
-\paragraph{The critical exponent.} The \(L^\ell\) estimate for \(F\) falls short at
-\(Q\). We use it only below an amplitude threshold. Set \(U_*=\Lambda^{p/2+e}\),
-\(\Omega=\{|V|>U_*\}\). Its volume is \(O(U_*^{-2})\) by \eqref{eq7} or the \(L^2\)
-bound on \(B\). For \(\|f_0\|_{Q'}=1\) supported there,
+\paragraph{The critical exponent.} At \(Q\) we need one more step. Set \(U_*=\Lambda^{p/2+e}\),
+\(\Omega=\{|V|>U_*\}\). Its volume is \(O(U_*^{-2})\) by \eqref{eq7} or the \(L^2\) bound on
+\(B\). For \(\|f_0\|_{Q'}=1\) supported there,
 \[
  \|EB^* f_0\|_2^2
- \lesssim \Lambda^b/T+\Lambda^{p+\kappa}|\Omega|^b
- \lesssim \Lambda^b/T+\Lambda^{b+\kappa-2be}
+ \lesssim \Lambda^b/T+\Lambda^{p+\kappa}|\Omega|^b\log\Lambda
+ \lesssim \Lambda^b/T+\Lambda^{b+\kappa-2be}\log\Lambda
 \]
-by \eqref{eq3}, \eqref{eq10}, \eqref{eq11} and \(p(1-b)=b\). For \(\tau<2be-\kappa\)
-this handles the high values by duality. Put \(Z=\|V\|_{L^Q(\Omega^c)}\). Pair
-\(V^2=N+F\) in absolute value with \(|V|^{Q-2}\) on \(\Omega^c\). H\"older gives
+by \eqref{eq3} summed over \(O(\log\Lambda)\) pieces, the scalar short bound \eqref{eq11}, and
+\(p(1-b)=b\). For \(\tau<2be-\kappa\) this handles the high values by duality. Put
+\(Z=\|V\|_{L^Q(\Omega^c)}\). Pair \(V^2=N+F\) in absolute value with \(|V|^{Q-2}\) on
+\(\Omega^c\). H\"older gives
 \[
  Z^Q\lesssim (\Lambda^b/T) Z^{Q-2}
        +\Lambda^{n-d/\ell+\omega} U_*^{Q/\ell-2} Z^{Q/\ell'} .
 \]
-Here \((Q-2)\ell'\ge Q\), so that replacing the excess power of
-\(|V|\) by the same power of \(U_*\) in the \(\ell'\) norm gives
-\(U_*^{Q/\ell-2}\). If the first term dominates, division by
-\(Z^{Q-2}\) gives the desired bound whenever \(Z>0\). Otherwise the
-second coefficient raised to \(\ell/Q\) controls \(Z\) and has exponent
+The second coefficient raised to \(\ell/Q\) has exponent
 \[
  \frac{1-D+\ell\omega+e(Q-2\ell)}{Q}<1/Q .
 \]
-Reducing \(\tau\) once more proves \(Z\lesssim\Lambda^{1/Q}/\sqrt T\). The error in
-\eqref{eq5} is smaller for \(\tau<1\). Interpolate from \(\min(q_0,2\ell)\) to \(Q\),
-and use Section~\ref{sec2} above \(Q\). This proves Proposition~\ref{crit}. All
-reductions of \(\tau\) so far are by fixed positive upper bounds.
+Reducing \(\tau\) once more proves \(Z\lesssim\Lambda^{1/Q}/\sqrt T\). The error in \eqref{eq5}
+fits. Interpolate from \(\min(q_0,2\ell)\) to \(Q\), and use Section~\ref{sec2} above \(Q\).
+This proves Proposition~\ref{crit}. All reductions of \(\tau\) so far are by fixed positive
+upper bounds.
 
 \section{Geodesics with fixed endpoints and analytic approximation}\label{sec5}
 
@@ -714,7 +796,7 @@ bounds on \(\tau_0\) as needed.
 \subsection{Smoothing}\label{sec5.1}
 
 Fix a compatible real analytic structure and a real analytic embedding
-\(\iota:M\to\mathbb R^{N_0}\) by analytic realization \cite{Whitney}. Use the induced
+\(\iota:M\to\mathbb R^{N_0}\) by analytic realization \cite{Whitney}. A generic linear projection allows \(N_0=2d+1\). Use the induced
 background metric \(g_*\) and a finite analytic atlas with buffers. Put \(\alpha=1/32\),
 \(D_0=d+40\). A reference metric \(G\) has the stated real geometric bounds and
 holomorphic coefficients with bounded fixed jets through \(m_0\) on chart tubes of
@@ -759,6 +841,9 @@ Use the corresponding definitions for changed metrics. The reference weight alwa
 \(G\).
 
 \paragraph{The interior Hessian.}
+In this paragraph and the continuation argument \(m\) counts
+subdivisions. It is unrelated to the fixed moment order in
+Sections~\ref{sec7}--\ref{sec8}.
 Use affine time on \([0,1]\) with \(m\asymp1+T_*\) subdivisions, sufficiently many to
 keep every step short. For vertices \(x_0=z,x_m=x\) put
 \[
@@ -797,9 +882,9 @@ the variation. The same real arguments work for any fixed number of such variati
 sufficient jets.
 
 \begin{lemma}[Nested neighborhoods of segments]\label{nested}
-For \(C_2\) sufficiently large and \(\tau_0\) sufficiently small, put
+For a sufficiently large dimension-dependent \(C_2\) and sufficiently small \(\tau_0\), put
 \[
- H_c=C_2^{-1}\Lambda^{-\alpha}(1+T_*)^{-C_2}.
+ H_c=c_g\Lambda^{-\alpha}(1+T_*)^{-C_2},\qquad 0<c_g\ll1.
 \]
 Measure the displacement of the entire path and its affine velocity relative to the real
 reference in the complexified embedding, using the local sheets. Work within
@@ -825,7 +910,7 @@ velocities.
 On a vertex ball of radius \(\mathcal P_1 H_c\) about the reference list, with
 \(\mathcal P_1\) large enough to include the product norm of displacements, the Hessian
 changes by \(O(\mathcal P(H_c+\Lambda^{-1/10}))\). The polynomial exponents here are
-fixed before \(C_2\). Choose \(C_2\) large, then \(\tau_0\) small, so this change times
+fixed before \(C_2\). Choose \(C_2\) large, then \(c_g,\tau_0\) small, so this change times
 \(\|L^{-1}\|\) is below \(1/4\). The iteration with frozen inverse is contractive, with
 the center correction for the metric perturbation alone \(O(\mathcal
 P\Lambda^{-1/10})=o(H_c)\). A further displacement of either endpoint \(u/\mathcal P\),
@@ -897,12 +982,14 @@ a sum of the form \eqref{eq19}, with an error controlled \emph{after}
 summation over lifts. We retain all transport coefficients in each
 individual summand.
 
-Take a time factor \(F(t)\) equal to \(f(t/T)\) times the long cutoff, or times one
-middle dyadic factor. Thus \(F\) vanishes near zero and has uniform Gevrey class two
-bounds with \(t_0\) fixed. Put \(b_0=S\) for long times and \(b_0=R\) on a middle dyadic
-piece. Its support lies in \(t\ge b_0\) up to \(T\), and also \(t\le4R\) in the middle
-case. We apply \eqref{eq2} on the analytic metric \(G'\). All retained label lists are
-decided using the real \emph{reference} \(G\).
+For \(K_R\) take \(F(t)\) to be \(f(t/T)\) times the dyadic
+cutoff, and put \(b_0=R\). Thus \(F\) is supported in
+\([R,4R]\cap[0,T]\) with uniform Gevrey class two bounds.
+For \(A_{\mathrm{long}}\) take \(b_0=S\) and use the long cutoff
+instead. More generally one may take such a test supported in
+\([b_0,T]\), \(b_0\ge t_0\). We apply \eqref{eq2} on the analytic
+metric \(G'\). All retained label lists are decided using the real
+\emph{reference} \(G\).
 
 For \(t>0\) use the retarded distributions
 \[
@@ -962,8 +1049,8 @@ the bracketed factor with its power, divided by \(N\log\Lambda\), is
 at most \(C'\tau_0+o(1)\). The negative contribution per order tends
 to \(-1/2+2\alpha\).
 
-Keep only labels with \(b_0/2\le r_\gamma\le 2T\) in the long case and \(R/2\le
-r_\gamma\le 8R\) in the middle case, where \(r_\gamma\) is reference distance. The upper
+Keep only labels with \(b_0/2\le r_\gamma\le 2T\) for a general test and \(R/2\le
+r_\gamma\le 8R\) for a dyadic piece, where \(r_\gamma\) is reference distance. The upper
 cut can also be capped at \(2T\) for either case. Empty time pieces are omitted. For the
 excluded small lengths the time test stays a fixed distance inside the cone. Integrate
 by parts \(N\) times in each of the terms \(0\le i\le N\) of the parametrix before
@@ -1003,7 +1090,7 @@ Uniformly in the real parameter \(|v_1|\le1\) of Section~\ref{sec5} and for \(j\
  |\partial_x a_{\gamma,\epsilon}|&\le\mathcal P\Lambda^\alpha W_\gamma .
  \end{aligned}
 \end{equation}
-The last bound holds for either endpoint. In the middle case the bounds needed at
+The last bound holds for either endpoint. For a dyadic piece the bounds needed at
 \(j=0\) hold with \(C(1+R)^C\) replacing \(\mathcal P\) in the amplitude and with
 \(\mathcal P\) still allowed for the derivative. The second real derivatives of distance
 are \(O(\mathcal P)\) by \eqref{eq14}.
@@ -1022,6 +1109,11 @@ for \(i<p\) and ordinary divided powers thereafter. On the rest of \(0\le w\le T
 may bound the pairing absolutely by \([C(1+T_*)^C]^{i+1}\|g_1\|_\infty\), when
 \(p\ge1\). If \(p<1\), integrate once by parts on the smoothly cut off outer part, using
 \(\|g_1\|_{C^1}\) instead and gaining \(\nu^{-1}\le\nu^{p-1}\).
+For the later shift \(p\mapsto p-1=-1/2\) the local integrand
+contains \(w^{1/2}\). Below \(1/\nu\) its integral is
+\(O(\nu^{-3/2})\). Above that scale, two integrations by parts cost
+\(O(\nu^{-2}\int_{1/\nu}^1 w^{-3/2}\,dw)=O(\nu^{-3/2})\),
+including a smooth transition at \(1/\nu\).
 
 In term \(i\) of \eqref{eq20} first integrate by parts \(i\) times in the distributional
 sense. This gains \(\nu^{-i}\). The remaining distributions are those of \eqref{eq22}
@@ -1039,15 +1131,16 @@ normalization is bounded by the geometric factor
 \]
 Any fixed exterior polynomial prefactor is absorbed for \(i\ge1\) after decreasing
 \(\tau_0\). For \(i=0\), \eqref{eq22} and the outer bound have only polynomial cost in
-\(1+R\) on the middle dyadic support. One derivative in either endpoint costs at most
+\(1+R\) on the dyadic support. One derivative in either endpoint costs at most
 \(\mathcal P\Lambda^\alpha\) by the remaining radius in Lemma~\ref{nested} and the chain
 rule on the time cutoff. This proves \eqref{eq21}.
 
-For the exact kernel of \eqref{eq2} and for each of its three parts we will also use
+For the exact kernel of \eqref{eq2} and for each time piece we will also use
 \begin{equation}\label{eq23}
  \|K\|_{C^1_{x,z,\nu}}\le C\Lambda^{C_d'}
 \end{equation}
-with some fixed exponent, including one chart multiplier \(\Pi_\zeta\) on the output.
+with some fixed exponent, including a chart multiplier \(\Pi_\zeta\) or \(B_I^0\) on the output
+and a buffered adjoint \((B_J^0)^*\) on the input.
 Indeed the spectral multipliers and their first frequency derivatives are polynomially
 bounded up to \(6\Lambda\) by the time formula. Above \(6\Lambda\) repeated fixed-order
 time integrations by parts give arbitrary fixed polynomial decay with polynomial
@@ -1056,397 +1149,409 @@ Sobolev norms of point masses and their first derivatives. The chart convolution
 polynomial for one derivative by its explicit kernel. This argument uses no summation of
 absolute ray weights.
 
-\subsection{Deterministic middle times}\label{sec6.3}
+\paragraph{Uniformity of the polynomial exponents.} All uses of \(\mathcal P\) in
+Sections~\ref{sec5}--\ref{sec6} have degree depending on dimension and the specified derivative
+orders only. For example the interior inverse costs one power of the number of steps by
+\eqref{eq14}, tensor contractions of any fixed order can even be bounded by counting every
+vertex index, and each trace in \eqref{eq15} costs at most the matrix size times a norm. A
+fixed number of these operations sets the disk radius exponent before taking high derivatives.
+The high derivatives use one fixed Cauchy cost per differentiation. The geometry enters through
+constant factors, possibly raised to \(O(N)\), and through \(e^{C_g T_*}\), both absorbed by
+the strictly negative coefficient of \(N\log\Lambda\). This also applies to constants raised to
+the number of integrations in Section~\ref{sec8}. Thus the small upper bounds for \(\tau_0\)
+from Sections~\ref{sec5}--\ref{sec6} can be taken to depend only on \(d\).
 
-First, for fixed endpoints, the number of reference lifts with distance at most \(8R\)
-is \(O(e^{C R})\), and by Jacobi comparison \(W_\gamma\le C e^{-cR}\) on the middle
-list. This proves the first bound of \eqref{eq10} for small \(s_*\) using
-\eqref{eq19}--\eqref{eq21}.
+\section{Expansion along a segment}\label{sec7}
 
-For the second apply \(B_I\) in the terminal variable and the right adjoint in the
-initial variable. The kernels of \eqref{eq7} can be restricted to displacements at most
-\(\Lambda^{-1+1/16}\) at negligible cost by \eqref{eq23} and the common envelope. Freeze
-the lists there. In \eqref{eq19} Taylor expand the phase to first order about the
-central endpoints and the amplitude to order zero. By \eqref{eq21}, the real Hessian
-estimate and the kernel integrals, each normalized error is \(O(\Lambda^{-1/2}
-W_\gamma)\), after decreasing \(\tau_0\). Extending the linearized integral to the full
-coordinate kernel costs an equally admissible error. The main factor is
-\[
- a_{\gamma,\epsilon}\,
- B_I^{\mathrm{prin}}(x,\epsilon\,d_x r'_\gamma)
- \overline{B_J^{\mathrm{prin}}(z,-\epsilon\,d_z r'_\gamma)} .
-\]
-This computation uses the left quantization kernels relative to coordinate measure. In
-the right composition the transpose density cancels the integration density, or the same
-fixed smooth density can be included in the amplitude.
-
-For fixed \(I,x,z\) the first symbol forces the terminal direction into a cap of radius
-\(C\theta\) on its graph. Reverse the geodesic and lift from a common terminal point.
-Subdivide lengths into intervals of sufficiently small fixed size. In each interval at
-most one initial lift occurs for each sign. Indeed the separation of two trajectories at
-a common time is at most \(C e^{C R}\theta=o(1)\) by the bounded derivative of the
-unit-time flow iterated on the cover, and the remaining length difference can be made
-less than half the separation of distinct lifts. Here \(s_*\) is chosen small after
-\(\sigma\). In both counts we subdivide using the actual real lengths in \(G'\), which
-differ from the reference lengths by \(o(1)\). Each label selects only boundedly many
-\(J\). The same assertion with endpoints interchanged bounds the columns. Thus the row
-and column sums are bounded by \(C(1+R)^C e^{-cR}\) after removing \(\Lambda^p/T\). The
-error after summing all labels and indices is \(O(\Lambda^{-1/2} e^{C R}\theta^{-2n})\)
-in this normalization, which is \(O(e^{-cR})\) for small \(\sigma,s_*\). Schur and
-\(\ell^{v'}\subseteq\ell^2\subseteq\ell^v\) give \eqref{eq10}. All choices of \(s_*\)
-here involve only real short-time geometry, the patch constants and the already fixed
-exponents.
-
-\section{Counting geodesic lists with nearly equal images}\label{sec7}
-
-All lengths, weights and projected paths in this section use the reference \(G\). A ray
-is an oriented projected segment from \(z\) to \(x\), specified by a lift with
-\[
-                       S/2\le r_\gamma\le 2T,\qquad S<T\le T_* .
-\]
-The constants below are uniform in both endpoints, including coincidence. Fix an integer
-\(m\ge1\). For an ordered list \(A\) of \(m\) rays put \(W_A=\prod_{\gamma\in A}
-W_\gamma\), and let \(|A|\) denote the union of their images, with Hausdorff distance
-measured using \(g_*\). Repetition of a label is allowed.
+In Sections~\ref{sec7}--\ref{sec8} the letter \(D\) denotes a new cutoff. The bilinear margin
+of Section~\ref{sec3} is no longer used in these sections. In this section we work with the
+reference metric. Rays have two fixed projected endpoints and distinct relative lifts. We need
+a shell estimate with bounded distortion. After proving it,
+we adapt the weighted comparison of \cite{PW} to arbitrary fixed
+list size, to a range of lengths and to a directional weight at
+one end.
 
 \subsection{Cap estimate}\label{sec7.1}
 
-\begin{lemma}[Squared weights in a cap]\label{cap}
 For any cap of radius \(u\le1\) in the initial unit sphere and \(j\ge2\),
 \begin{equation}\label{eq24}
  \sum_{\substack{j\le r_\gamma<j+1\\ \vartheta_\gamma\ \mathrm{in\ cap}}}
        W_\gamma^2 \le C (u+e^{-aj})^n .
 \end{equation}
-The same estimate holds for terminal directions by the symmetry of the mixed determinant
-in \eqref{eq15} under reversal.
-\end{lemma}
+The terminal assertion follows by reversal. The Jacobi determinants agree on reversal by the
+constant Wronskian of the two families of endpoint-vanishing Jacobi fields.
 
-\paragraph{Uniform distortion.} For \(r\ge1\), \(|\nabla\log J_z|\le C\). The radial
+We include the uniform distortion detail. For \(r\ge1\), \(|\nabla\log J_z|\le C\). The radial
 derivative is the trace of the sphere shape matrix \(D\), between \(a\coth(ar)I\) and
-\(A\coth(Ar)I\) in matrix comparison. For a transverse unit endpoint variation at length
-\(r\), its Jacobi field \(V\) satisfies \(|V(t)|\le \sinh(at)/\sinh(ar)\) by the
-comparison for \(|V|\). The equation in a parallel frame gives \(|V'(t)|\le C
-e^{-a(r-t)}\) by difference quotients on intervals of length \(1/2\). Start the varying
-parallel frames with derivative \(O(|V'(0)|)\). The commutation formula bounds frame
-variation by \(C(|V'(0)|+\int_0^t |V|)\), so the curvature matrix variation is
-\(O(e^{-a(r-t)})\). In those frames the differentiated Riccati equation reads
+\(A\coth(Ar)I\) in matrix comparison. For a transverse unit endpoint variation at length \(r\),
+its Jacobi field \(V\) satisfies \(|V(t)|\le \sinh(at)/\sinh(ar)\) by the comparison for
+\(|V|\). The equation in a parallel frame gives \(|V'(t)|\le C e^{-a(r-t)}\) by difference
+quotients on intervals of length \(1/2\). Start the varying parallel frames with derivative
+\(O(|V'(0)|)\). The commutation formula bounds frame variation by \(C(|V'(0)|+\int_0^t |V|)\),
+so the curvature matrix variation is \(O(e^{-a(r-t)})\). In those frames the differentiated
+Riccati equation reads
 \[
  (\dot D)'=-D\dot D-\dot D D-\dot{\mathcal R}.
 \]
-The homogeneous evolution contracts in matrix norm by at least the factor
-\(e^{-2a(t-s)}\) from \(s\) to \(t\), as follows by differentiating the squared
-Hilbert--Schmidt norm. The initial variation tends to zero by the smooth expansion
-\(D(t)=I/t+O(t)\). Integrating gives \(|\dot D(t)|\le C e^{-a(r-t)}\), and integrating
-its trace gives the uniform distortion. Put disjoint fixed small balls about the
-terminal lifts. The Jacobian is comparable throughout each ball, and the change of the
-initial direction is \(O(e^{-aj})\) by the estimate at \(t=0\) for \(V'\). Integrate
-\(J_z^{-1}dV=dr\,d\vartheta\) over the union to prove \eqref{eq24}.
+The homogeneous evolution contracts in matrix norm by at least the factor \(e^{-2a(t-s)}\) from
+\(s\) to \(t\), as follows by differentiating the squared Hilbert--Schmidt norm. The initial
+variation tends to zero by the smooth expansion \(D(t)=I/t+O(t)\). Integrating gives \(|\dot
+D(t)|\le C e^{-a(r-t)}\), and integrating its trace gives the uniform distortion. Put disjoint
+fixed small balls about the terminal lifts. The Jacobian is comparable throughout each ball,
+and the change of the initial direction is \(O(e^{-aj})\) by the estimate at \(t=0\) for
+\(V'\). Integrate \(J_z^{-1}dV=dr\,d\vartheta\) over the union to prove \eqref{eq24}.
 
-\subsection{A weighted coincidence estimate}\label{sec7.2}
+\subsection{Measuring the length of a cell}\label{sec7.2}
 
-We compare lists by the images of their rays, forgetting order,
-multiplicity and direction of traversal. A path may encounter a
-second path and then follow it in reverse. We adapt the counting
-argument for repeated arcs in \cite{PW} to two fixed endpoints with
-angular weights. We record the cells where a signed tangent occurs
-twice. Each new choice of continuation will be charged to such a
-cell or to an end of a ray.
-
-\begin{lemma}[Nearly coincident images]\label{lists}
-Suppose \(J_*\to\infty\), \(J_*\le\log\Lambda\) and \(\log(2+T_*)\le c_m J_*\) with
-\(c_m\) sufficiently small. Let \(0\le b_\gamma\le 2\) satisfy
+Write \(D^u(v)\) for the limiting shape matrix with pole in the infinite past of the geodesic
+with unit tangent \(v\). It exists uniformly. One unit after the later of two poles the
+matrices are bounded, and their difference satisfies \(Z'=-D_1 Z-ZD_2\), giving exponential
+contraction. Define, for any unoriented interval \(I\) on a complete geodesic,
 \[
-        \sum_\gamma W_\gamma^2 b_\gamma^2\le C(1+T_*)^C D_*,
-                         \qquad 0<D_*\le1 .
+ L(I)=\tfrac12\int_I
+       [\operatorname{tr}D^u(v(t))+\operatorname{tr}D^u(-v(t))]\,dt,
+ \qquad w(I)=e^{-L(I)} .
 \]
-Put \(b_A=\prod_{\gamma\in A}b_\gamma\). Then
+This length is additive and unchanged by reversal. With \(J\) the polar density, for \(|I|\ge1\) we have
 \begin{equation}\label{eq25}
- \sum_{d_H(|A|,|B|)\le e^{-J_*/2}}
-          W_A W_B b_A b_B
-       \ \le\ C_m(1+T_*)^{C_m} D_*^{\,m/2}.
+ na|I|\le L(I)\le n A |I|,\qquad
+ L(I)=\log J_{\mathrm{start}}({\mathrm{end}})+O_g(1).
 \end{equation}
-The constants may depend on the fixed moment. The proof keeps half the small factor
-available in the square sum. No estimate uniform in unbounded moment order is needed.
-\end{lemma}
+Indeed integrate the trace difference from time one, use the bounded density at time one, and
+use reversal for \(J\). In particular \(W_\gamma^2\asymp w(\gamma)\) for long rays. By
+Section~\ref{sec7.1} the \(L\)-lengths of segments with endpoints within bounded distance on
+the cover differ by \(O_g(1)\). To see this for large lengths, join the endpoints one at a time
+and apply the gradient estimate at either end. Bounded lengths follow separately.
 
-\paragraph{Weights of arcs.}
-First assign to a subinterval \(I\) on a complete oriented geodesic the weight
+Here is a useful propagation estimate. For a tangent \(v\), write \(L_v(t)\) for the
+nonnegative length of the segment between times 0 and \(t\), in either time direction. For
+sufficiently small \(c_g>0\),
 \begin{equation}\label{eq26}
- w(I)=\exp(-\int_I\tr D^u),\qquad
- w(I)\le e^{-na|I|},\qquad W_\gamma^2\asymp w([0,r_\gamma]).
+ d(v,v')e^{L_v(t)}\le c_g
+ \ \Longrightarrow\
+ d(\varphi^s v,\varphi^s v')\le C_g e^{L_v(t)}d(v,v')
+ \quad\text{for all }s\text{ between }0,t.
 \end{equation}
-Here \(D^u\) is the limit of shape matrices with pole tending to the infinite past. In
-parallel frames two solutions have difference \(Z\) satisfying \(Z'=-D_1 Z-ZD_2\). One
-unit after the later pole the difference is bounded, and it contracts exponentially
-thereafter, proving existence and continuity by uniform convergence. Integrate the trace
-difference and use the bounded geometry at unit distance. This proves \eqref{eq26}.
-Along one ray the interval weight is exactly multiplicative.
+One may use lifted tangent distance or compatible local lifts. For \(t\ge1\) the normal Jacobi
+matrix \(Y(t)\) with zero initial value and identity initial derivative has least singular
+value at least \(\sinh(at)/a\), and \(\det Y=J\). Thus its norm is \(O_g(J)\). Its derivative
+is \(D(t)Y(t)\). General normal initial data decompose into a bounded forward stable solution
+(the reverse unstable Riccati solution with negative sign) and one with zero initial value. The
+stable solution has exponentially decreasing norm by its first order equation and bounded
+logarithmic matrix. The flow direction on the unit bundle is bounded. This proves the
+differential bound \(C_g e^{L_v(t)}\), also backwards by reversal and for short times by
+compactness. Join the initial tangents by a short curve and follow its images until the first
+time any image leaves a fixed small neighborhood of the reference tangent. Up to that time
+\eqref{eq25} and endpoint distortion bound the differential along the entire curve by \(C_g
+e^{L_v(t)}\). Taking \(c_g\) small precludes an exit. This proves \eqref{eq26} without a
+pinching ratio in the exponent.
 
-For a fixed length \(l\le 3T_*\), all projected segments can be covered by classes of
-arbitrarily small fixed diameter \(\zeta_0\) in position at common times, with sum of
-the suprema of \(w([0,l])\) over the classes at most \(C(1+T_*)^C\). For bounded lengths
-this is compactness. Otherwise round both endpoints to a fixed small mesh and record the
-relative lift. Convexity of distance on the cover controls positions at equal fractions,
-and the distortion in \eqref{eq24} at either end compares the weights with the rounded
-ones. Summing the latter for fixed rounded endpoints uses \eqref{eq24} with the full
-sphere and boundedly many shells. For durations varying in a sufficiently short fixed
-mesh interval apply this to the common prefix and use unit speed on the tail.
+Two consequences will be used.
 
-\paragraph{Repeated tangents.}
-Take \(L=c_3 J_*\) with \(0<c_3\le s_*/100\) small, so \(L\le S/100\), and
-\(\varepsilon=e^{-J_*/8}\). The flow for \(|t|\le12L\) has Lipschitz bound \(C
-e^{C|t|}\). Choose \(c_3\) and then \(c_m\) small enough that
-\[
-          (1+L)(1+T_*)^3 e^{12CL}\varepsilon=o(1).
-\]
-Use tangent bundle distance, allowing simultaneous position matching and either sign of
-velocity. Divide each ray into cells of duration \(L\) with a possibly shorter last
-cell. Attach grid points to the right cell and the terminal endpoint to the last. Mark a
-cell if a tangent there is within \(\varepsilon\) up to sign of another tangent of its
-own list, either on a different labeled ray or at time difference at least \(\sigma_0\)
-on the same ray, where \(\sigma_0>0\) is small compared with the injectivity radius.
-Identical rays in different slots count as different. Write \(n_A\) for the number
-marked.
-
-\paragraph{Degree of a list.} Fix \(A\), \(n_A=j\). Among the \(B\)'s in \eqref{eq25}
-with \(n_B=k\) there are at most
+\paragraph{Rounded endpoints.} For segments of prescribed \emph{ordinary} duration, or in a
+sufficiently short fixed mesh interval, one can form classes of arbitrarily small fixed
+position diameter at common times whose summed suprema of \(w\) are \(O_g(1)\). Round both
+endpoints in the compact base on a fine fixed mesh and record the relative lift. On the cover
+compare the segments at equal fractions by convexity, then use unit speed. Distortion compares
+the weights to the rounded segment. Sum \eqref{eq24} over the bounded number of shells for each
+rounded pair. Short lengths use compactness.
+\paragraph{A cutoff by expansion.} Put \(D=\rho_0\log\Lambda\), with
+\(0<\rho_0<\min(\sigma,\kappa)/10\) fixed. Among rays of \(L\)-length at most \(D\) in an
+initial cap of radius \(C\theta\), each short fixed ordinary length bin contains at most one
+label. This follows by \eqref{eq26}, taking the bin shorter than half the lift separation. The
+same holds at the terminal end. Among rays of \(L\)-length greater than \(D\) in such a cap,
+the squared weights satisfy
 \begin{equation}\label{eq27}
-                    [C_m(1+T_*)]^{C_m(1+j+k)} .
+          \sum W_\gamma^2\le C_g(2+T_*)e^{-D/2}.
 \end{equation}
-First every tangent of \(B\) has a signed match on \(A\) within \(e^{-J_*/3}\),
-permitting a short fixed extension of an \(A\) arc. On a short interval of fixed length
-containing the point, one-sided when needed, sample more equally spaced points than the
-number \(O_m(1+T_*)\) of short arcs obtained by cutting \(A\) into pieces much shorter
-than the injectivity radius. Use the Hausdorff bound at each sample. Two samples land on
-the same arc. The minimizing chords have endpoints within \(C e^{-J_*/2}\), and the
-first length is \(\gtrsim_m(1+T_*)^{-1}\). Smoothness of the short inverse exponential
-and normalization give signed tangent error \(C_m(1+T_*)e^{-J_*/2}\). Propagate for
-bounded time to the desired point.
+Indeed take a representative in the cap and stop it at \(L=D/2\). All other complete rays from
+the same lift follow it to the same ordinary time by \eqref{eq26}. None of the segments can end
+sooner, by \eqref{eq25} and distortion. Their prefixes have weight \(O_g(e^{-D/2})\). The
+suffixes run from points in a small ball to distinct terminal lifts. Round the starting point
+to the representative stop and use \eqref{eq24} and distortion for each of \(O(2+T_*)\) shells.
+These arguments also apply with a bounded number of caps.
 
-Choose such matches at grid times \(iL\) on each ray of \(B\), including zero and
-excluding a terminal grid point. Record the first and last three hits separately. For
-the remaining hits, a bin of the reference list is a labeled cell, with extra bins for
-the extensions. Call hits within \(2L\) of a reference end or on its extension
-exceptional. For two successive nonexceptional hits, follow the reference ray with its
-recorded sign for time \(L\) from the first match. The prediction and the actual next
-match agree as signed tangents up to \(C e^{CL} e^{-J_*/3}<\varepsilon\). If labels
-differ or times differ by at least \(\sigma_0\), this marks the actual next reference
-cell. Otherwise short minimization gives parameter error \(O(e^{CL} e^{-J_*/3})\) and
-the signs agree.
+\subsection{A weighted coincidence bound with numerical constants}\label{sec7.3}
 
-In any bin take one of its retained hits at grid time \(iL\), matched at parameter
-\(u_i\) with sign \(\epsilon_i\). For every other hit there at parameter \(u_j\),
-compare its tangent with that on the first \(B\) ray at \(iL+\epsilon_i(u_j-u_i)\). The
-shift is at most \(L\) and stays inside that ray. Flow propagation gives signed error
-\(<\varepsilon\). Unless on the same \(B\) ray at one of the three indices
-\(i-1,i,i+1\), this marks the other hit's \(B\) cell. Grid hits occupy distinct labeled
-cells. Thus all hits to marked reference bins and end bins together cost at most
-\(C_m(1+j)+k\) visits.
-
-Split the records at these visits and the separately recorded end
-hits. Make each such hit a singleton string, with its own label, sign
-and rounded parameter. All remaining strings are maximal consecutive
-runs of ordinary hits on one ray of \(B\). For each string use its grid indices, first
-matched label, sign and first parameter rounded on a small fixed mesh \(\kappa_0\).
-Include all full lengths rounded on that mesh. Each item has polynomial cost. On a
-string the cumulative parameter drift beyond rounding is \(O((1+T_*)
-e^{CL}e^{-J_*/3})=o(1)\). Rounding is along a unit-speed reference ray, so costs only
-\(\kappa_0\) in position. Each true match can be propagated up to \(L\) to recover the
-intervening path with \(o(1)\) error, including across the next break and on the last
-partial cell. Extend reference geodesics as needed. Lists with the same record have
-positions within \(C\kappa_0+o(1)\) at common times, extending a shorter ray constantly
-at its end. Joining by short minimizing arcs gives a homotopy relative to endpoints,
-hence the same lifts. This proves \eqref{eq27} and the symmetric degree estimate.
-
-\paragraph{Cost of marked cells.} There are constants \(c_4>0,N_m<\infty\) such that
+\begin{lemma}[Directional weights on lists]\label{lists}
+Fix an integer \(m\ge1\) and put \(M_*=2+T_*\). For a list \(A\) of \(m\) rays let \(|A|\)
+denote the union of its projected images, \(W_A\) the product of their weights and \(b_A\) the
+product of any marks \(0\le b_\gamma\le2\). Allow repeated slots. All rays have ordinary length
+at most \(2T_*\) and \(L\)-length at least \(D\). Endpoints are prescribed and common to the
+rays. Assume, eventually,
+\[
+ J_*\to\infty,\quad L_0=J_*/64,\quad D\ge100 L_0,\qquad
+                   \log M_*\le 10^{-6} L_0.
+\]
+If \(\sum W_\gamma^2 b_\gamma^2\le C M_*^{C_d}D_*\), \(0<D_*\le1\), then
 \begin{equation}\label{eq28}
- P_j=\sum_{n_A=j} W_A^2
- \le [C_m(1+T_*)]^{C_m(1+j)}
-                     e^{-c_4 L(j-N_m)_+}.
+ \sum_{d_H(|A|,|B|)\le e^{-J_*/2}}W_AW_B b_A b_B
+          \le C_{g,m} M_*^{C_{d,m}}D_*^{m/2}.
 \end{equation}
-Discard marked cells within \(20L\) of either end, at most a fixed \(N_m\). Each
-remaining witness at times \(s_1,t_1\) supplies a source interval within \(2L\) of
-\(s_1\) and a disjoint target interval of the same duration in \([L/2,L]\), with
-positions within \(\zeta_0\) in one of the two time orders. For different labels or
-\(|s_1-t_1|\ge4L\), propagate \(3L/4\) in an available direction on the target and in
-the corresponding direction on the source. Such a direction exists since all target rays
-have length at least \(S/2\ge50L\).
+Here \(d_H\) uses any fixed background metric. \end{lemma}
 
-For the same label with \(\sigma_0\le|s_1-t_1|<4L\), a reversed match would compare a
-velocity at the midpoint with its negative to error \(o(1)\). In a forward match put
-\(h_1=t_1-s_1\). Take the least integer \(k_2\) with \(k_2|h_1|\ge4L\), so
-\(k_2|h_1|<8L\). Apply the flow at times \(i h_1+w\), \(0\le i<k_2,\ |w|\le L\), to the
-original pair and telescope. This compares the arcs at \(s_1+w\) and \(s_1+k_2 h_1+w\)
-with error \(O((1+L/\sigma_0)e^{10CL}\varepsilon)=o(1)\). Both are interior. In both
-constructions round the interval ends inward to a sufficiently small fixed mesh and use
-the same mesh length, costing only a small multiple of the mesh.
+The exterior polynomial degree is independent of geometry.
+The coefficient \(10^{-6}\) is independent even of \(m\).
+A projected image does not record how often a ray goes around
+a closed geodesic. We encode a change of match by recording a
+repeated cell, and pay for this extra choice by deleting part of
+the repeated arc when estimating the squared weights.
 
-Retain on each label the most frequent residue class modulo 12 of source cell indices.
-These sources are separated by gaps larger than \(2L\). Each target meets at most one
-retained source and misses its own. Direct an edge to a source it meets. Every induced
-subgraph has at most as many edges as vertices. Greedily removing a vertex of undirected
-degree at most two and its neighbors gives an independent set of size at least a third.
-Thus we can delete \(k_3\ge c(j-N_m)_+\) sources with every target retained.
-
-Record both ends of each interval in absolute arclength coordinates
-from the beginning of its labeled ray. Thus rounding errors in the
-gaps do not accumulate. Record the interval pairs, orientations and
-rounded total lengths at cost \([C_m(1+T_*)]^{C_m(1+j)}\). Cover the at most \(k_3+m\)
-remaining gaps independently by the classes following \eqref{eq26}. Lists with the same
-records are close on the retained gaps and within an additional \(2\zeta_0\) on the
-deleted sources by their targets. The same homotopy argument proves uniqueness for small
-mesh and \(\zeta_0\). Their squared weight is at most \(C_m e^{-na k_3L/2}\) times the
-product of the retained gap weights by \eqref{eq26}. Summing the class bounds proves
-\eqref{eq28}.
-
-\paragraph{Summing by the number of marked cells.}
-Finally \(P_j^b=\sum_{n_A=j}W_A^2 b_A^2\) is bounded by \(4^m P_j\) and by \([C(1+T_*)^C
-D_*]^m\). Use their geometric mean. At levels \(j,k\), Cauchy--Schwarz over incident
-edges with \eqref{eq27} bounds the sum by
-\[
- [C_m(1+T_*)]^{C_m(1+j+k)}\sqrt{P_j^b P_k^b}.
-\]
-Each index above \(N_m\) pays an exponential factor \(e^{-c_4 L/4}\) per step.
-Decreasing \(c_m\) makes the series geometric above that fixed threshold. This proves
-Lemma~\ref{lists} with the stated \(D_*^{m/2}\). The estimate applies to both endpoints
-held fixed. It uses neither an average over endpoints nor an estimate on a trace.
-
-\section{A single perturbation law and the two long-time bounds}\label{sec8}
-
-\subsection{Scales and localization}\label{sec8.1}
-
-The proof uses one independent family of variables for each dyadic
-frequency scale. We call that family a row. When estimating a given
-band we keep all other rows fixed. The law must be chosen before the
-base metric is known.
-
-In finite \(C^k\) choose \(\beta>0\) so small that
-\[
- \beta<\alpha/4,\qquad (k+d+m_0+10)\beta<1/100.
-\]
-In band \(j\) set \(b_j=\Lambda^{-1/8}\), \(\delta_j=e^{-J_*}\). The choices are
+Divide each segment into successive cells of \(L\)-length \(L_0\), with the last possibly
+shorter. Assign each grid start to the cell on its right and the final endpoint to the last
+cell. Mark a cell as repeated if some tangent there is within \(\epsilon=e^{-J_*/8}\), up to
+reversal, of a tangent of another slot on the same list or of the same slot at ordinary
+separation at least \(s_0\). Take \(s_0\) much smaller than the injectivity radius. Repeated
+slots are distinct. Write \(j,k'\) for the numbers of repeated cells on \(A,B\). Set
+\(U=C_{g,m}M_*\), enlarging the constant finitely often. We prove
 \begin{equation}\label{eq29}
+ \deg_{j,k'}\le U^{1000m+200(j+k')},\qquad
+ P_j:=\sum_{A:\ j\ {\mathrm{repeats}}} W_A^2
+       \le U^{1000m+100j}\exp[-L_0(j-60m)_+/144].
+\end{equation}
+The degree is in either direction between these levels for the incidence in \eqref{eq28}.
+
+\paragraph{Recording one list from the other.} Every tangent of \(B\) has a signed match on
+\(A\) to accuracy \(e^{-J_*/3}\), allowing bounded short extensions of the reference arcs. Take
+a short fixed injectivity-scale interval containing the point, one-sided if needed. Cut \(A\)
+into \(O_m(M_*)\) even shorter arcs. Sample the interval at one more equally spaced points than
+there are arcs. Two samples match points on the same arc. Their separation is \(\gtrsim_m
+M_*^{-1}\), so the short inverse exponential and normalization give error \(O_{g,m}(M_*
+e^{-J_*/2})\) on the two chord directions, allowing a sign. Propagate a bounded time. This
+proves the assertion also at endpoints.
+
+Match each grid start of \(B\) in this way. Record separately its first and last five starts
+per slot. Bin a reference hit by its cell on \(A\), including separate extension bins. Declare
+end bins exceptional if they meet the first or last \(2L_0\) in \(L\)-length or are extensions.
+There are at most ten such bins per slot. For two consecutive ordinary hits away from those
+bins, continuation on the reference for the \emph{actual elapsed time} of the \(B\)-cell
+predicts the next tangent to error \(C_g e^{L_0}e^{-J_*/3}\) by \eqref{eq26} on \(B\). The
+prediction stays on the reference since it travels \(L_0+O_g(1)\) in its length by
+\eqref{eq25}. If the actual new hit is on another slot or at ordinary separation at least
+\(s_0\) from the prediction, the new reference cell is marked. Otherwise short minimization
+gives parameter error of the same small order and the signs agree.
+
+In any reference bin receiving hits other than the separately recorded ones, fix one of them.
+Shift its \(B\)-time by the signed difference of reference parameters to any other hit there.
+This comparison is valid by \eqref{eq26} applied on the reference over at most \(L_0+O_g(1)\)
+in \(L\)-length. The shifted point lies in the first hit's slot by the five-cell margins and
+\eqref{eq25}. It matches the other \(B\)-tangent up to reversal within \(\epsilon\). Thus
+unless the other hit marks its own \(B\)-cell it is on the same slot within \(s_0\) of the
+shifted point. Its index differs by at most two by \eqref{eq25}. At most five hits per bin
+escape this charge. As starts occupy distinct cells, there are at most \(5(j+10m)+k'\) visits
+to repeated or end bins apart from the separately recorded starts.
+
+Break at these visits, keeping each as a singleton, and keep maximal intervening strings. There
+are at most \(121m+10j+2k'\) pieces. Record the rounded \emph{ordinary} starting time on \(B\),
+matched slot on \(A\), sign and rounded ordinary parameter on \(A\) for each piece, as well as
+rounded total durations and piece counts per slot. These require at most five \(U\)-valued
+entries per piece and three per slot, on a sufficiently fine fixed mesh. Within a string
+prediction accumulates ordinary time drift at most \(C_{g,m}M_* e^{L_0-J_*/3}=o(1)\). From each
+true hit to the next start, even across a break, \eqref{eq26} controls the intervening
+positions. Thus a whole piece follows one complete reference geodesic with unit speed to
+\(o(1)\) before rounding. Rounding both clocks costs only a fixed multiple of the mesh. At a
+rounded boundary one can compare at the actual boundary by unit speed on the short discrepancy
+interval. Lists realizing the same record are uniformly close, extending shorter slots
+constantly. Short joins give a homotopy relative to endpoints and hence the same lifts. The
+count is bounded by the first exponent in \eqref{eq29}, including the possible numbers of
+entries. The reverse record works identically.
+
+\paragraph{Deleting repeated intervals.} Ignore repeated cells meeting the first or last
+\(20L_0\) per slot, fewer than \(60m\). A remaining witness at ordinary times \(s,t\) produces
+a source adjacent to \(s\) and a disjoint target of the same ordinary duration with uniformly
+close positions in one of the two orders. The source has \(L\)-length at least \(L_0/4\) and at
+most \(L_0\), the target at most \(2L_0\). Here are the details.
+
+If the slots differ or the intervening \(L\)-length is at least \(4L_0\), take \(L_0/2\) from
+the target in an available direction, and use the indicated sign on the source. By
+\eqref{eq26}, \eqref{eq25} the positions agree to \(o(1)\) and lengths differ by \(O_g(1)\). In
+the remaining case on one slot, a reversed match would give opposite velocities at the ordinary
+midpoint within \(o(1)\), by \eqref{eq26}. For a forward match write \(h_1=t-s\). On the
+complete geodesic take the least \(k_1\) for which the interval from \(s\) to \(s+k_1h_1\) has
+\(L\)-length at least \(4L_0\). We have \(k_1=O_g(1+L_0)\). Comparing the original two tangents
+after each shift \(i h_1\), \(0\le i<k_1\), costs \(C_g e^{4L_0}\epsilon\) by \eqref{eq26} from
+the first tangent. In particular the interval from \(t\) to \(s+k_1h_1\) has \(L\)-length at
+most \(4L_0+O_g(1)\) by \eqref{eq25}, using the shift \((k_1-1)h_1\). The new end is within
+\(8L_0+O_g(1)\) of the source. Telescoping and then propagating through another \(L_0/2\) from
+the source costs \(O_g((1+L_0)e^{5L_0}\epsilon)=o(1)\). This gives the disjoint pair inside the
+slot. Round both intervals on a fine ordinary mesh with common duration, shortening by a
+bounded multiple of that mesh. This preserves the stated length bounds and allows any small
+fixed position tolerance.
+
+Keep the most frequent residue of source cell indices modulo 12 on each slot. These sources are
+separated by gaps exceeding \(2L_0\) in \(L\)-length. Each target meets at most one source and
+misses its own. Draw the corresponding outgoing edge if present. Every induced subgraph has at
+most as many edges as vertices, so removal of a vertex of undirected degree at most two and its
+neighbors gives an independent set of size at least one third by iteration. Delete these
+sources. At least \((j-60m)_+/36\) sources can thus be deleted with all their targets still
+present.
+
+For each deletion record the two slots, two mesh starts, duration and sign. The remaining at
+most \(j+m\) gaps have the classes following \eqref{eq26}, summed weight bounded by a constant
+per gap. Round the full durations too. At most ten \(U\)-valued entries per deletion and three
+per slot suffice, allowing a count and ordering by source. Each gap costs at most another
+factor \(U\) in the weight sum. On a deleted interval the recorded target recovers positions to
+any sufficiently small fixed tolerance. The short-join argument again gives uniqueness.
+Multiplicativity of \(w\), the lower bound on deleted lengths and \eqref{eq25} now give the
+second inequality in \eqref{eq29}, with room in its polynomial exponent.
+
+\paragraph{Summation.} With the marks \(b_A^2\) included, the squared sum on level \(j\) is
+bounded by both \(4^m P_j\) and \((C M_*^{C_d}D_*)^m\). Take the geometric mean.
+Cauchy--Schwarz over incident pairs costs the degree times the square root of the product of
+the two resulting bounds. Each level above \(60m\) costs at most \(U^{225}e^{-L_0/576}\) per
+additional cell. Since eventually \(\log U\le 2\cdot10^{-6}L_0\), this ratio is at most
+\(\exp(-463L_0/360000)\). The polynomial before the two tails has degree depending only on
+\(d,m,C_d\). This proves \eqref{eq28}.\hfill\(\square\)
+
+\paragraph{A trade-off in the angular weight.}
+For fixed \(0<\epsilon<1\) one may replace \(D_*^{m/2}\) in
+\eqref{eq28} by \(D_*^{(1-\epsilon)m}\) if
+\(\log M_*\le10^{-6}\epsilon L_0\). Indeed raise \(4^mP_j\)
+to the power \(\epsilon\) and the marked bound to \(1-\epsilon\).
+After Cauchy--Schwarz the ratio per excess cell is at most
+\[
+ U^{200+50\epsilon}\exp(-\epsilon L_0/288).
+\]
+It tends to zero since eventually
+\(\log U\le 2\cdot10^{-6}\epsilon L_0\). The fixed ratio in
+Lemma~\ref{lists} suffices for Theorem~\ref{thmA}. This
+interpolation gives no assertion at \(\epsilon=0\).
+
+\section{One perturbation law}\label{sec8}
+
+At dyadic \(\Lambda=2^j\) take \(b_j=\Lambda^{-1/8}\), \(\delta_j=e^{-J_*}\), with
+\begin{equation}\label{eq30}
  \begin{array}{c|cc}
-       &J_*& T_*\\ \hline
- C^k &\beta\log\Lambda &\Lambda^\tau\\
- C^\infty &\sqrt{\log T_*\,\log\Lambda}&
+       &J_* & T_*\\ \hline
+ C^k & (\log\Lambda)/(100 k) & 4\Lambda^{1/(10^{10}k)}\\
+ C^\infty & \sqrt{\log T_*\log\Lambda}&
        8\max\{(\log\Lambda)^2,\sup_{\Lambda\le\lambda\le2\Lambda}H(\lambda)\}.
  \end{array}
 \end{equation}
-In the finite case the law uses \(\beta\) alone. We choose \(\tau>0\) after localizing
-the geometry and fixing the moments. In the smooth case \(\log T_*=o(J_*)\),
-\(J_*=o(\log\Lambda)\).
-
-For each large \(j\) take a maximal \(\delta_j/4\)-separated set of centers \(x_{ja}\)
-in \(g_*\). There are \(O(\delta_j^{-d})\) centers. With independent variables of the
-same probability density of Gevrey class two compactly supported in \((-1,1)\), set
-\begin{equation}\label{eq30}
+Write \(M_*=2+T_*\). The finite choice has \(\lim(\log
+M_*)/L_0=64\cdot100/10^{10}=6.4\cdot10^{-7}\), and the smooth choice has limit zero. Both meet
+the hypotheses of Lemma~\ref{lists} for sufficiently large \(k\) in the finite case and
+eventually in the smooth case. Here and below finitely many initial bands are immaterial.
+For each large \(j\) take a maximal \(\delta_j/4\)-separated set of centers \(x_{ja}\) in
+\(g_*\). There are \(O(\delta_j^{-d})\) centers. With independent variables of the same smooth
+Gevrey class two probability density compactly supported in \((-1,1)\), set
+\begin{equation}\label{eq31}
  F_j=b_j\sum_a v_{ja}\exp(-|\iota(\cdot)-\iota(x_{ja})|^2/\delta_j^2)\,g_*,
                  \qquad F=\sum_j F_j.
 \end{equation}
-The series converges uniformly on the parameter cube in the required topology, since the
-fixed \(i\)-th norm costs at most \(C_i b_j\delta_j^{-d-i}\), summable through \(k\) or
-through every fixed order, respectively. The law has compact support by continuity on
-the compact product of intervals.
+The series converges uniformly on the parameter cube in the required topology, since the fixed
+\(i\)-th norm costs at most \(C_i b_j\delta_j^{-d-i}\), summable through \(k\) or through every
+fixed order, respectively. The law has compact support by continuity on the compact product of
+intervals.
 
-Fix an arbitrary real tensor \(g_0\) in the indicated space and a constant \(c>0\).
-Condition on the rows other than \(j\) and write
+Fix an arbitrary real tensor \(g_0\) in the indicated space and a constant \(c>0\). Condition on the rows other than \(j\) and write
 \[
  g^\circ=g_0+c\sum_{l\ne j}F_l,\qquad
  g=g^\circ+cF_j,\qquad G=S_\Lambda g^\circ,\qquad G'=G+cF_j .
 \]
-Work on rows where the entire cube satisfies fixed enlarged geometric bounds, a
-condition independent of its variables. The localization is removed in
-Section~\ref{sec9}. In the holomorphic extension the squared chord is the bilinear
-square. On the chart tubes its real part is bounded below by half the squared real chord
-minus \(C\Lambda^{-2\alpha}\). Gaussian decay then bounds the complex jets through
-\(m_0\) by \(C\delta_j^{-m_0}\) per bump. Even allowing complex coefficients of modulus
-two, the entire change of metric has norm at most \(\Lambda^{-1/10}\) there. The
-difference \(g-G'\) satisfies \eqref{eq13}. In particular along the real row the changes
-of distance, position at equal fractions, endpoint directions and \(\log W\) on the
-relevant shells are \(O(\mathcal P\Lambda^{-1/10})=o(\delta_j)\) by
-\eqref{eq14}--\eqref{eq15}. This holds after making \(\tau\) sufficiently small. Metric
-comparison includes all relevant lifts in the reference length range of
-Section~\ref{sec5}.
+Work on rows where the entire cube satisfies fixed enlarged geometric bounds, a condition
+independent of its variables. The localization is removed in Section~\ref{sec9}. In the
+holomorphic extension the squared chord is the bilinear square. On the chart tubes its real
+part is bounded below by half the squared real chord minus \(C\Lambda^{-2\alpha}\). Gaussian
+decay then bounds the complex jets through \(m_0\) by \(C\delta_j^{-m_0}\) per bump. Even
+allowing complex coefficients of modulus two, the entire change of metric has norm at most
+\(\Lambda^{-1/10}\) there. The difference \(g-G'\) satisfies \eqref{eq13}. In particular along
+the real row the changes of distance, position at equal fractions, endpoint directions and
+\(\log W\) on the relevant shells are \(O(\mathcal P\Lambda^{-1/10})=o(\delta_j)\) by
+\eqref{eq14}--\eqref{eq15}. This holds for large enough \(k\) in \eqref{eq30}, or eventually
+for the smooth choice. Metric comparison includes all relevant lifts in the reference length
+range of Section~\ref{sec5}.
 
-\subsection{Filtering inside the signed sum}\label{sec8.2}
+\subsection{Two parts of each dyadic piece}\label{sec8.1}
 
-We estimate the two kernels of \eqref{eq3} at fixed \(x,z,\nu,T\), conditionally on the
-other rows. Only \(T>S\) needs consideration. In the unfiltered case use \eqref{eq19}.
-For a chart multiplier in \eqref{eq3}, truncate its convolution at displacement
-\(|u|\le\Lambda^{-1+1/16}\) by \eqref{eq23}. Insert \eqref{eq19} with the same frozen
-label list. Factor out \(e^{i\epsilon\nu r'_\gamma(x,z)}\) for each label. The new
-coefficient is the integral against the multiplier kernel of
+At fixed \(x,z,\nu,T,R\) condition on the other rows. Treat also the kernels of \(B_I^0
+K_R(B_J^0)^*\). We omit the prefactor \(\Lambda^p/T\) in \eqref{eq19} for now. Split the frozen
+reference list at \(L(\gamma)=D\) from Section~\ref{sec7.2}. We split only in estimating
+kernels. The \(L^2\) bound in \eqref{eq12} is on the full piece.
+
+The part with \(L\le D\) is deterministic. Its total weight is
 \[
- e^{i\epsilon\nu(r'_\gamma(x-u,z)-r'_\gamma(x,z))}
-                       a_{\gamma,\epsilon}(x-u,z).
+ \sum_{L\le D}W_\gamma\lesssim (1+R)e^{D/2},
 \]
-The chart measure here is coordinate measure. The input buffer equals one on this
-neighborhood. We keep this integral intact in the moment expansion. A small Taylor error
-per lift would be too large if summed absolutely.
-
-Write \(\widetilde a_\gamma\) for either coefficient. With \(b_\gamma=1\) for no filter, or
-\begin{equation}\label{eq31}
- b_\gamma=
- 1_{\{|(\epsilon d_x r_\gamma)_{\mathrm{tan}}-\zeta|\le C\theta\}}
-                +\Lambda^{-1/2}
-\end{equation}
-for the chart filter, we have, uniformly in the real row,
+by \eqref{eq24}, \eqref{eq25} and bounded geometry away from the pole. Such labels have
+\(R\lesssim_g 1+\log\Lambda\) by \eqref{eq25}. Thus by \eqref{eq21} their scalar cost is
+\(O(\Lambda^{\kappa/2})\). For the matrix truncate both chart kernels at displacement
+\(\Lambda^{-1+1/16}\). This costs a negligible fixed power on the actual kernel by \eqref{eq7},
+\eqref{eq23}, choosing the decay order first. Freeze the lists at the central endpoints, as
+allowed in Section~\ref{sec6}. Linearize the distance and freeze the amplitude for each of
+these labels. Its coefficient becomes
 \begin{equation}\label{eq32}
- \begin{aligned}
- |\widetilde a_\gamma|&\le\mathcal P W_\gamma b_\gamma,\\
- |\partial_{v_1}^j\widetilde a_\gamma|
-    &\le\mathcal P^{j+1}(j!)^C\Lambda^{j/8} W_\gamma .
- \end{aligned}
+ a_{\gamma,\epsilon}\,(B_I^0)^{\mathrm{prin}}(x,\epsilon d_x r'_\gamma)
+           \overline{(B_J^0)^{\mathrm{prin}}(z,-\epsilon d_z r'_\gamma)}
+                    +O(\Lambda^{-1/2} W_\gamma).
 \end{equation}
-Here \(v_1\) can be any one row variable. For the first bound linearize the distance
-increment and freeze the amplitude inside the small integral as in Section~\ref{sec6.3}.
-The error is \(O(\mathcal P\Lambda^{-1/2} W_\gamma)\) for this individual coefficient.
-The leading term evaluates the Fourier symbol at the changed endpoint differential. Its
-distance from the reference differential is \(o(\theta)\), by the real first variation
-estimate and \(\sigma<1/100\). The truncated linearized multiplier tail costs an
-arbitrarily small power for each amplitude. For the differentiated bound use the actual
-integral. By \eqref{eq21} each positive-order derivative of the exponent costs at most
-\(\mathcal P^{j+1} j!\Lambda^{1/16+\alpha}\) by taking a difference in \(x\) first. The
-undifferentiated exponential has modulus one. The product and chain rules, using
-\(1/16+\alpha<1/8\), give \eqref{eq32} after integration against the common \(L^1\)
-kernel envelope. In particular one need not differentiate a moving angular indicator.
+The right transpose density cancels the volume in the kernel integral. Indeed the real Hessian
+bound, \eqref{eq21}, and the two integrable envelopes give the error since
+\(\Lambda(\Lambda^{-1+1/16})^2=\Lambda^{-7/8}\) and the fixed polynomial cost in \(T_*\) can be
+made smaller than any fixed positive power by increasing the threshold for \(k\). The
+linearized tails satisfy the same bound.
 
-On a unit covector ellipsoid a tangential projection within \(C\theta\) of a point lies
-in at most two caps of radius \(C'\sqrt\theta\). Indeed complete the square in the
-normal covariable and use the half-H\"older inequality for the nonnegative square root.
-Therefore \eqref{eq24} in the filtered case gives
+For each fixed row the first symbol localizes the terminal covector to a cap of aperture
+\(C\theta\) in the reference cosphere. The change of endpoint covector is \(o(\theta)\), and we
+work on a simple graph with bounded slope. In each short ordinary length bin there is at most
+one such label per sign by \eqref{eq26}. That label can select only boundedly many columns. The
+same holds with the ends reversed. Each weight is \(O_g(e^{-c_g R})\), so the principal matrix
+has row and column sums \(O_g((1+R)^C e^{-c_gR})\). Schur and the inclusions through \(\ell^2\)
+give the same bound for the norms in \eqref{eq10}. Even after summing all indices the error is
+\(O_g(\Lambda^{-1/3})\) since \(2n\sigma<1/50\) and \(\rho_0\) is small.
+
+On the remaining list use the exact truncated double convolution after taking the phase at the
+central endpoints out of each term. In its integrand the oscillation is
+\[
+ \exp\{i\epsilon\nu[r'_\gamma(x-u,z-v)-r'_\gamma(x,z)]\}.
+\]
+Denote the resulting coefficient by \(\widetilde a_\gamma\), with the original one used in the
+unfiltered scalar estimate. Define \(b_\gamma=1\) there, and in the matrix case take the
+indicator of the enlarged \emph{reference} cap at the first end plus \(\Lambda^{-1/2}\). For a
+single row parameter \(v_1\),
 \begin{equation}\label{eq33}
- \sum_\gamma W_\gamma^2 b_\gamma^2
- \le C(1+T_*)^C\Lambda^{-2\omega_0},\qquad
- 0<2\omega_0<\min(n\sigma/2,na s_*/3,1).
+ |\widetilde a_\gamma|\le\mathcal P W_\gamma b_\gamma,\qquad
+ |\partial_{v_1}^j\widetilde a_\gamma|
+       \le\mathcal P^{j+1}(j!)^C\Lambda^{j/8}W_\gamma .
 \end{equation}
-For the unfiltered case take exponent zero. All constants are uniform on the localized family.
+For the first estimate, apply \eqref{eq32} separately to each
+label. The same Taylor bounds hold for \(L>D\), since the
+Hessian and amplitude estimates are polynomial over the full
+length range. Outside the enlarged cap the principal term vanishes. For the second use
+\eqref{eq21} at either end and take the spatial difference first. A positive derivative of
+order \(i\) of the exponent costs at most \(\mathcal P^{i+1}i!\Lambda^{1/16+\alpha}\), with
+\(1/16+\alpha<1/8\). The masks are frozen, so the chain rule and the integrable envelopes
+suffice. No Taylor error is summed by absolute values over the large-expansion list.
 
-\subsection{Separation under the row average}\label{sec8.3}
-
-Expand the \(2m\)-th absolute moment of a \emph{single sign} in \eqref{eq19} with the
-corresponding coefficients \eqref{eq32}, temporarily omitting the prefactor
-\(\Lambda^p/T\). The \(m\) positive and \(m\) negative slots give ordered lists \(A,B\).
-For \(d_H(|A|,|B|)\le e^{-J_*/2}\) the absolute contribution is at most
+Taking \(\omega_0=\rho_0/8\), \eqref{eq24}, \eqref{eq27} imply
 \begin{equation}\label{eq34}
+ \sum_{L>D}W_\gamma^2 b_\gamma^2
+  \le C M_*^C
+  \begin{cases}1 &\text{scalar},\\ \Lambda^{-2\omega_0}&\text{matrix entry}.\end{cases}
+\end{equation}
+
+\subsection{The moment at a fixed pair of points}\label{sec8.2}
+Expand the \(2m\)-th absolute moment of a \emph{single sign} in \eqref{eq19} with the
+corresponding coefficients \eqref{eq33}, temporarily omitting the prefactor \(\Lambda^p/T\).
+The \(m\) positive and \(m\) negative slots give ordered lists \(A,B\). For \(d_H(|A|,|B|)\le
+e^{-J_*/2}\) the absolute contribution is at most
+\begin{equation}\label{eq35}
  C_m(1+T_*)^{C_m}\times
  \begin{cases}
-  1&\text{without the angular filter},\\
-  \Lambda^{-\omega_0 m}&\text{with the angular filter},
+  1&\text{without the matrix filter},\\
+  \Lambda^{-\omega_0 m}&\text{with the matrix filter},
  \end{cases}
 \end{equation}
-by \eqref{eq25}, \eqref{eq32} and \eqref{eq33}. This use of \eqref{eq25} leaves a power
-in \(\Lambda\) even when \(J_*=o(\log\Lambda)\).
+by \eqref{eq28}, \eqref{eq33} and \eqref{eq34}. This use of \eqref{eq28} leaves a power in \(\Lambda\) even when \(J_*=o(\log\Lambda)\).
 
-For any other tuple there is a point on one union more than \(\delta_j^{1/2}\) from the
-other. Choose the center in \eqref{eq30} within \(\delta_j/4\) of it and take \(v_1\) to
-be its coefficient. This choice was made in the reference metric before the row
-integration. A ray on the selected side spends at least \(c'\delta_j\) arclength within
-distance \(\delta_j\) of this center for every real row, by stability of the paths and
-unit speed, using a one-sided interval if necessary. Every ray on the opposite side
-stays at least \(\delta_j^{1/2}/2\) away. The embedding chord distance and background
-distance are uniformly comparable. The first variation for a fixed lifted pair is
+For any other tuple there is a point on one union more than \(\delta_j^{1/2}\) from the other.
+Choose the center in \eqref{eq31} within \(\delta_j/4\) of it and take \(v_1\) to be its
+coefficient. This choice was made in the reference metric before the row integration. A ray on
+the selected side spends at least \(c'\delta_j\) arclength within distance \(\delta_j\) of this
+center for every real row, by stability of the paths and unit speed, using a one-sided interval
+if necessary. Every ray on the opposite side stays at least \(\delta_j^{1/2}/2\) away. The
+embedding chord distance and background distance are uniformly comparable. The first variation
+for a fixed lifted pair is
 \[
  \partial_{v_1}r'_\gamma=\frac{c b_j}{2}\int_{\gamma(G')}
        \exp(-|\iota(y)-\iota(x_{ja})|^2/\delta_j^2)
@@ -1454,73 +1559,84 @@ distance are uniformly comparable. The first variation for a fixed lifted pair i
 \]
 All terms on the chosen side have the same sign. For \(\Phi=\sum_A r'_\gamma-\sum_B
 r'_\gamma\), the total from the opposite side is \(O_m(T_* b_j e^{-c'/\delta_j})\), so
-\begin{equation}\label{eq35}
+\begin{equation}\label{eq36}
                        |\partial_{v_1}\Phi|\ge c'' b_j\delta_j .
 \end{equation}
 
-Integrate by parts \(N_1=\lceil T_*\rceil\) times against \(e^{i\epsilon\nu\Phi}\)
-including the compactly supported probability density in the amplitude. There are no
-boundary terms. The absolute value of this integral is at most
-\begin{equation}\label{eq36}
+Integrate by parts \(N_1=\lceil T_*\rceil\) times against \(e^{i\epsilon\nu\Phi}\) including
+the compactly supported probability density in the amplitude. There are no boundary terms. The
+absolute value of this integral is at most
+\begin{equation}\label{eq37}
  \Lambda^{-N_1}\Lambda^{N_1/8}
  (c'' b_j\delta_j)^{-2N_1}
        [C_m(1+T_*)^{C_m}]^{N_1+1}(N_1!)^{C_m}.
 \end{equation}
 Indeed the iterated operator \(u\mapsto(u/\Phi')'\) gives products of the form
-\(u^{(l)}\prod_{i=1}^{h_2}\Phi^{(1+c_i)}/(\Phi')^{N_1+h_2}\) with \(c_i\ge1\),
-\(l+\sum_i c_i=N_1\). At the next iteration the sum of coefficient magnitudes grows by
-at most \(C(N_1+1)\). Use \eqref{eq21}, \eqref{eq32}, the bounded ray weights and
-\((2N_1)!\le4^{N_1}(N_1!)^2\). The other row variables are integrated against
-probability measures. This proves \eqref{eq36}, with constant factors from
-\(\nu\asymp\Lambda\) absorbed.
+\(u^{(l)}\prod_{i=1}^{h_2}\Phi^{(1+c_i)}/(\Phi')^{N_1+h_2}\) with \(c_i\ge1\), \(l+\sum_i
+c_i=N_1\). At the next iteration the sum of coefficient magnitudes grows by at most
+\(C(N_1+1)\). Use \eqref{eq21}, \eqref{eq33}, the bounded ray weights and
+\((2N_1)!\le4^{N_1}(N_1!)^2\). The other row variables are integrated against probability
+measures. This proves \eqref{eq37}, with constant factors from \(\nu\asymp\Lambda\) absorbed.
 
-There are at most \(C_m e^{C_m T_*}\) tuples. Their total logarithmic cost in
-\eqref{eq36} is bounded above by
+There are at most \(C_m e^{C_m T_*}\) tuples. Their total logarithmic cost in \eqref{eq37} is bounded above by
 \[
  C_m T_*+N_1[-(5/8)\log\Lambda+2J_*+C_m(1+\log(2+T_*))].
 \]
-It is at most \(-N_1\log\Lambda/3\) by \eqref{eq29} and sufficiently small \(\tau\), or
-eventually for the smooth choice. This suppresses all separated tuples \emph{after} the
-signed integration. Neither this estimate nor \eqref{eq34} asserts that individual rays
-are independent.
+It is at most \(-N_1\log\Lambda/3\) by \eqref{eq30} and sufficiently large \(k\) for the fixed
+moment, or eventually for the smooth choice. This suppresses all separated tuples \emph{after}
+the signed integration. Neither this estimate nor \eqref{eq35} asserts that individual rays are
+independent.
 
-\subsection{Uniformity and order of choices}\label{sec8.4}
+\subsection{Choice of the moment and uniformity}\label{sec8.3}
 
-Restore the prefactor, combine the two signs by the triangle inequality and retain the
-pointwise negligible remainder separately. For one tuple of external parameters, the
-conditional probability that either bound in \eqref{eq3} fails with threshold
-coefficient 1 is at most
-\begin{equation}\label{eq37}
- C_m(1+T_*)^{C_m}
-     \left(\Lambda^{-2m\kappa}+\Lambda^{-(\omega_0-2\mu)m}\right)
-                 +O_m(\Lambda^{-100m}),\qquad \mu=\omega_0/8.
+Set \(\mu=\omega_0/8\). For the large-expansion list, with the common prefactor still removed,
+use thresholds \(\Lambda^{\kappa/2}\) for the scalar and \(\Lambda^{-\mu}\) per entry. By
+\eqref{eq35}--\eqref{eq37} and Markov the sum of the two failure probabilities at any one
+choice is at most
+\begin{equation}\label{eq38}
+ C_{g,m}M_*^{C_{d,m}}(\Lambda^{-m\kappa}
+              +\Lambda^{-(\omega_0-2\mu)m})+O_{g,m}(\Lambda^{-100m}).
 \end{equation}
-Apply Markov's inequality to the ray sums at half the thresholds, using
-\eqref{eq34}--\eqref{eq36}. We discarded the favorable \(T^{-2m}\). The last error
-follows since \(T_*\to\infty\). All discretizations below apply to the actual kernels,
-including the deterministic remainders.
+Here the polynomial powers in \eqref{eq37} are geometry-independent by Section~\ref{sec6}. The
+exponential label bound in the separated calculation can depend on geometry. It is absorbed as
+\(\Lambda\) tends to infinity.
 
-For the compact range of pairs \(x,z\), frequencies \(\nu\in[\Lambda/2,3\Lambda]\), all
-chart grids and dyadic \(1\le T\le T_*\), nets of combined size \(\le \Lambda^{C_3}\)
-suffice by \eqref{eq23}. Indeed choose a mesh \(\Lambda^{-C'_d-d-10}\) for the
-continuous variables and list all grid frequencies and dyadic durations. \(C_3\) is
-independent of \(m\). The derivative estimate extends the bounds to all continuous
-variables with an absolute factor two.
+Use \eqref{eq23} for the \emph{actual} scalar and matrix entry kernels, also after removing the
+prefactor. Take nets over \(x,z,\nu\) fine enough that the entry error is \(O(\Lambda^{-2})\),
+include all indices, dyadic durations and dyadic pieces, and use all the fixed charts. A mesh
+\(\Lambda^{-C'_d-d-10}\) suffices on continuous variables, so the total is at most
+\(\Lambda^{C_3(d)}\) eventually. Use common fixed patches on sufficiently small neighborhoods
+of each metric, with smooth buffers for the angular masks. Finitely many choices on each
+localized compact range suffice, selected by the reference metric. The estimates do not require
+a net on perturbations. On the net the deterministic part above obeys the full Schur bound plus
+negligible errors, and restricting to \(\Lambda^{\mu/2}\) indices costs at most this
+cardinality times the large-expansion entry bound. Extend \eqref{eq3}, \eqref{eq10} by the
+actual kernels. There is no continuity requirement on the split into lists, nor a union bound
+over subsets.
 
-Here is the order of choices. Fix the local constants in Sections~\ref{sec2}--\ref{sec4}
-including \(\sigma,e,\kappa\), and the required jets \(m_0,k\). Fix the law
-\eqref{eq30}. On a localized compact geometric range choose \(s_*\) as in
-Section~\ref{sec6.3}, then \(\omega_0,\mu\), then \(m\) so that
+\paragraph{Order of choices.}
+With \(q_0=(2+Q)/2\) the dependency order is
 \[
-              m\min(2\kappa,\omega_0-2\mu)>C_3+5.
+ d\ \longrightarrow\ (m_0,e,\kappa,\sigma)\
+ \longrightarrow\ (\rho_0,\omega_0,\mu,C_3)\
+ \longrightarrow\ m\ \longrightarrow\ k_0(d).
 \]
-Choose \(c_3\) in Section~\ref{sec7} with \(c_3\le s_*/100\) and then \(c_m\). In finite
-regularity take \(\tau>0\) sufficiently small for Sections~\ref{sec2}--\ref{sec8},
-including \(\log(2+T_*)\le c_m J_*\) and \(C_m(1+T_*)^{C_m}\le\Lambda\) for the final
-fixed constants in \eqref{eq37}. These are finitely many positive upper constraints. In
-smooth regularity they hold eventually. In particular the moment order does not have to
-grow as the duration exponent decreases. The conditional probability of a bad band on an
-accepted row is \(O(\Lambda^{-2})\).
+Here \(m_0\) counts fixed jets, whereas \(2m\) is the moment
+order. The constants \(c_g\) in \eqref{eq10} and \(s_*\) for the
+logarithmic benchmark are chosen on each geometric range.
+Fix the local parameters, \(\rho_0,\omega_0,\mu\) and then \(m\) with
+\(m\min(\kappa,\omega_0-2\mu)>C_3(d)+5\).
+All these choices can precede the geometry. In Sections~\ref{sec2}--\ref{sec6} take the small
+upper bound on the duration exponent, also requiring it below \(1/20\). In Section~\ref{sec8}
+require every fixed polynomial cost to fit the indicated strict margins, including
+\(M_*^{C_{d,m}}\le\Lambda\) in \eqref{eq38}. In Section~\ref{sec7} require \(D\ge100 L_0\).
+These are finitely many fixed positive upper constraints on \(1/k\), independent of the
+geometry, besides the already verified numerical ratio in \eqref{eq30}. The smoothing and
+convergence conditions hold after increasing \(k_0(d)\), since \((m_0+d)/(100k)\to0\) and
+\((k+d)/(100k)\to1/100\). With a different \(q_0\) include the corresponding constraints in
+Section~\ref{sec4}. For \(C^\infty\) all the constraints hold eventually. The conditional
+failure probability summed over the net is \(O_g(\Lambda^{-2})\) uniformly on each localized
+family.
 
 \section{Transfer to the original metric}\label{sec9}
 
@@ -1542,7 +1658,7 @@ to control a spectral residual, which bounds the total mass in bins
 away from the center. Fix \(\lambda\in[3\Lambda/4,5\Lambda/2]\), a good dyadic duration
 \(T\), and a unit vector \(u\) in \(E_g(\lambda,1/T)\). Uniform elliptic estimates give
 \(\|u\|_{H^2}\lesssim\Lambda^2\). By \eqref{eq13},
-\begin{equation}\label{eq38}
+\begin{equation}\label{eq39}
  \|(P_{G'}^2-\lambda^2)u\|_{L^2(G')}
  \lesssim \Lambda/T+\Lambda^{2-D_0}\lesssim\Lambda/T .
 \end{equation}
@@ -1552,23 +1668,31 @@ bins of length \(1/T\) indexed by distance in bin units from \(\lambda\), at mos
 per index. Estimate each part by \eqref{eq4} at a center in the same range, then sum the
 norms by Cauchy--Schwarz with \(\sum_{j\ge0}(1+j)^{-2}<\infty\). Outside this range
 \((1+\mu')/|\mu'^2-\lambda^2|\le C/\Lambda\), so the \(H^1\) norm there is \(O(1/T)\) by
-\eqref{eq38}. Sobolev embedding bounds these tails through \(Q\) since \(Q\le2d/(d-2)\)
+\eqref{eq39}. Sobolev embedding bounds these tails through \(Q\) since \(Q\le2d/(d-2)\)
 for \(d>2\), and \(Q\) is finite for \(d=2\). The estimate at infinity follows on \(g\)
 by Section~\ref{sec2}, with interpolation above \(Q\). This is an estimate on the whole
 subspace. No stability of an individual eigenvector or spectral gap was used.
 
 For \(\lambda\in[\Lambda,2\Lambda]\), round \(1/w\) down to a dyadic duration and use
-containment, losing at most \(\sqrt2\) in \eqref{eq4}. In finite regularity one can
-halve the allowable exponent in \eqref{eq29} to account for \(\lambda/\Lambda\). In
-smooth regularity the band envelope suffices. This proves Theorems~\ref{thmA}
-and~\ref{thmB}.
+containment, losing at most \(\sqrt2\) in \eqref{eq4}.
+The factor \(4\) in \eqref{eq30} covers the change from
+\(\Lambda\) to \(\lambda\), so there is no loss in \(\tau_k\).
+For a smaller \(q_0\), the kernel estimates already obtained hold
+at every dyadic duration in the band. Restrict these durations to
+\(T\le 4\Lambda^{\tau(k,d,q_0)}\) with the exponent small enough
+for Section~\ref{sec4}. This does not change the law or require
+higher jets. Alternatively increase \(k_0\) for the given \(q_0\)
+and keep the stated \(\tau_k\). For smooth metrics the band
+envelope suffices. This proves Theorems~\ref{thmA} and~\ref{thmB}.
 
-\paragraph{Proof of Theorem~\ref{thmC}.} For a prescribed strictly negatively curved
-metric of the stated regularity, use \(G'=G=S_\Lambda g\), \(T_*=(\log\Lambda)^2\), and
-the largest dyadic \(T\le S\). Then \(A_{\mathrm{long}}=0\), and
-Sections~\ref{sec2}--\ref{sec6} and \eqref{eq38} give \eqref{eq4} with
-\(T\asymp\log\Lambda\) on the original metric. Thus the logarithmic baseline in this
-range also follows without any metric integration.
+\paragraph{Proof of Proposition~\ref{baseline}.}
+Take \(G'=G=S_\Lambda g\), \(T_*=(\log\Lambda)^2\), and the largest
+dyadic \(T\le s_*\log\Lambda\) with \(2nAs_*<\rho_0\).
+By \eqref{eq25} all retained rays have \(L\le D\).
+The deterministic part of Section~\ref{sec8.1} therefore gives
+\eqref{eq3} and \eqref{eq10} without averaging. Apply
+\eqref{eq4} and \eqref{eq39} at \(T\asymp_g\log\Lambda\) and
+use inclusion for any fixed \(\delta>0\).
 
 \paragraph{Measurability.} One may use the stronger dyadic conclusions with closed bands
 and dyadic durations, countably many fixed \(q_0\)'s and the endpoints \(Q,\infty\). For
@@ -1603,12 +1727,12 @@ set
 For a tube \(C\) about a unit-speed geodesic segment of length \(R\in[\lambda^{-1},1]\)
 with radius \(\sqrt{R/\lambda}\), put \(v_R=R(R/\lambda)^p\). Then \(|C|\lesssim v_R\)
 by a ball covering. For every measurable \(F\subset C\),
-\begin{equation}\label{eq39}
+\begin{equation}\label{eq40}
  \frac{\left|\displaystyle\iint_{F\times F} B_{\mathrm{tail}}(x,y)\,dV_xdV_y\right|}
             {R v_R}
  \lesssim
  \begin{cases}
-   \lambda^{-\min(\delta,\tau)}+\lambda^{-\varepsilon}R^p
+   \lambda^{-\min(\delta,\tau_k)}+\lambda^{-\varepsilon}R^p
                   &\text{in Theorem~\ref{thmA}},\\
    H(\lambda)^{-1}+\lambda^{-\varepsilon}R^p
                   &\text{in Theorem~\ref{thmB}}.
@@ -1625,9 +1749,9 @@ its multiplier and the unit spectral estimate from \eqref{eq5}--\eqref{eq8}, the
 part costs \(O(1/T)\). For \(A_T\), sum quadratic forms on intervals of length \(1/T\)
 using rapidly decaying multiplier suprema. Estimate each projection on a containing
 interval of the proved width. For centers in \([3\Lambda/4,5\Lambda/2]\) the same dyadic
-duration bound used at \(\lambda\) holds by \eqref{eq38}, using the fixed larger
+duration bound used at \(\lambda\) holds by \eqref{eq39}, using the fixed larger
 interval of good centers in \eqref{eq4}. Thus no local regularity of \(H\) is needed.
-Outside that range unit-bin bounds and Schwartz decay suffice. This proves \eqref{eq39}.
+Outside that range unit-bin bounds and Schwartz decay suffice. This proves \eqref{eq40}.
 In particular the estimate applies when the tube, the subset and the phases are chosen
 after seeing the cluster.
 
@@ -1652,7 +1776,7 @@ actual metric. For each \(B\) and small \(a_1>0\), define two families of spatia
 Choose \(C_0'\) larger than the uniform squared \(L^2\) bound of \(B\). Then a bound
 \(\|E_g(\lambda,\lambda^{-\delta})\|_{2\to Q}\lesssim\lambda^{1/Q-\eta}\) for some
 \(\eta>0\) and all large centers is equivalent to the existence of \(a_1,a_2>0\) with
-\begin{equation}\label{eq40}
+\begin{equation}\label{eq41}
     {\displaystyle
        \sup_{v_0\text{ in (i), (ii)}}\lambda^{-b}
            (\langle A_{\mathrm{long}} v_0,v_0\rangle)_+\lesssim\lambda^{-a_2}.
@@ -1670,11 +1794,11 @@ for \(T\ge S\) by rescaling time. Hence its \(Q'\to Q\) cost is \(O(\lambda^b S/
 Sogge \cite{Sogge} on unit bins. For (i) the \(Q'\) norm of the input is bounded and for
 (ii) it is at most \(C\lambda^{a_1}\) by \eqref{eq7} and the triangle inequality. If a
 critical gain \(\lambda^{-\eta}\) holds, then \(\|A_T\|_{Q'\to
-Q}\lesssim\lambda^{b-2\eta}\) by the same neighboring-bin argument as in \eqref{eq39},
+Q}\lesssim\lambda^{b-2\eta}\) by the same neighboring-bin argument as in \eqref{eq40},
 since the polynomial widths are comparable across the band. Choose
-\(2a_1<\min(\delta,2\eta)\). Subtracting the short and middle parts proves \eqref{eq40}.
+\(2a_1<\min(\delta,2\eta)\). Subtracting the short and middle parts proves \eqref{eq41}.
 
-Conversely decrease \(a_1\) in \eqref{eq40} until \(2a_1<\delta/2\). Use the threshold
+Conversely decrease \(a_1\) in \eqref{eq41} until \(2a_1<\delta/2\). Use the threshold
 \(\lambda^{p/2+e}\) in Section~\ref{sec4}, so the exceptional set
 has measure at most \(C_0'\lambda^{-p-2e}\). The same bounds and positivity of
 \(A_T-E_g(\lambda,1/T)\) give a fixed power for the high-value dual tests and the
@@ -1685,19 +1809,29 @@ are unchanged. This proves the converse. It does not require a polynomial-time
 parametrix for that value of \(\delta\).
 
 The logarithmic benchmark gives an \(O(1/\log\lambda)\) bound after normalization for
-(i) but does not yield \eqref{eq40}. The proof of \eqref{eq35}--\eqref{eq37} uses a
-random coordinate in an essential way. We do not infer \eqref{eq40} at any prescribed
+(i) but does not yield \eqref{eq41}. The proof of \eqref{eq36}--\eqref{eq38} uses a
+random coordinate in an essential way. We do not infer \eqref{eq41} at any prescribed
 center of the perturbation law, or assert \eqref{eq3} to be necessary.
 
-
 \section{Sharpness of the width factor}\label{sec11}
+
+For smooth metrics the moving-center norm bound follows from
+Anker, Germain and L\'eger \cite[Proposition~3.1]{AGL} by
+subdividing a fixed band. As Germain \cite[(2.5)]{Germain}
+makes explicit, the center may move a bounded distance from any
+prescribed frequency. See also \cite[p.~950 and Section~3]{HS}
+and \cite[Section~8.2]{Zhang} for logarithmic widths. Indeed there
+are \(O(1/w)\) orthogonal pieces and Cauchy--Schwarz costs
+\(O(w^{-1/2})\). This argument alone does not prescribe the
+location or shape of concentration. The following construction
+starts with any given tube, at every intermediate length, and also works at finite differentiability.
 
 \begin{proposition}[A local lower bound]
 Let \(g\) be any sufficiently regular \(C^k\) or smooth metric on
 a closed manifold, with no curvature assumption. For each
 \(2<q\le\infty\), \(0<w\le1\) and every large \(\Lambda\) there
 exists \(\lambda=\Lambda+O(1)\) such that
-\begin{equation}\label{eqO1}
+\begin{equation}\label{eq42}
              \|E_g(\lambda,w)\|_{2\to q}
                    \gtrsim_q \Lambda^{s(q)}\sqrt w .
 \end{equation}
@@ -1705,7 +1839,7 @@ The center can depend on \(q\). More precisely, given a geodesic
 tube \(C\) of length \(R\in[\Lambda^{-1},1]\) and radius
 \(\sqrt{R/\Lambda}\), some such center admits a unit cluster vector
 \(u\) with \(\int_C |u|^2\,dV_g\ge cRw\). At \(Q\) each of these
-scales gives \eqref{eqO1}.
+scales gives \eqref{eq42}.
 \end{proposition} In particular \(\eta\le\delta/2\) for a uniform gain on windows of
 half-width \(\lambda^{-\delta}\). Independently \(\eta\le s(q)\) by the fixed lower
 bound for the norm of a normalized eigenfunction on a finite-volume space.
@@ -1755,7 +1889,7 @@ For some \(i\), the vector \(u=v_i/\|v_i\|_2\) therefore satisfies
   \|u\|_q\ge c_q\sqrt{Rw}\,(RW_1^n)^{-(1/2-1/q)} .
 \]
 Take \(R=1\) below \(Q\), \(R=h\) above \(Q\), or any \(R\) at \(Q\). This proves
-\eqref{eqO1}. For polynomial widths use \(w=\frac12\Lambda^{-\delta}\) and containment.
+\eqref{eq42}. For polynomial widths use \(w=\frac12\Lambda^{-\delta}\) and containment.
 This is a full-cluster lower bound, with no inference about a particular basis vector.
 
 \section{The limits of smooth perturbations}\label{sec12}
@@ -1763,8 +1897,8 @@ This is a full-cluster lower bound, with no inference about a particular basis v
 \subsection{Topology and order of quantifiers}\label{sec12.1}
 
 At row \(j\), the proof needs both a localized metric variation at radius \(e^{-J_*}\) and
-\begin{equation}\label{eqO2}
-                    \log(2+T_*)\le c_m J_* .
+\begin{equation}\label{eq43}
+                    \log(2+T_*)\le 10^{-6}J_*/64 .
 \end{equation}
 A fixed positive duration exponent therefore requires \(J_*\gtrsim\log\Lambda\) for this
 construction. For \(J_*=\beta\log\Lambda\), a single bump of height \(\Lambda^{-1/8}\)
@@ -1788,11 +1922,11 @@ For a fixed \(\delta>0\), Theorem~\ref{thmB} on \(\lambda^{-\delta}\) gives
 H(\lambda)^{-1/2}\to\infty\). The exponent cannot be made positive by simply choosing a
 faster prescribed subpower. The estimates and the onset of their validity can depend on
 that choice. At a prescribed smooth metric the missing condition is precisely
-\eqref{eq40}.
+\eqref{eq41}.
 At the scale \(\|G'-g\|_{C^0}\lesssim(\Lambda T)^{-1}\) one
 has \(\nu|r'-r|\lesssim r/T\) by length comparison. On shells with
 \(r=o(T)\) this gives vanishing phase variation. Shrinking a
-perturbation thus gives no uniform version of \eqref{eq35}.
+perturbation therefore cannot yield a uniform bound as in \eqref{eq36}.
 
 The change of law in Theorem~\ref{thmB} is a genuine quantifier issue even for
 continuous statistics. Here is a model in the Fr\'echet space of rapidly decreasing real
@@ -1814,6 +1948,17 @@ exponent. This example concerns only the order of the quantifiers.
 
 \subsection{Coherent terms for shrinking smooth perturbations}\label{sec12.2}
 
+The
+\href{https://doi.org/10.5281/zenodo.25726366}{original Proposition~8 of the Weyl remainder paper}
+\cite{PW} already gives common length records, exponential total
+weight and an obstruction to termwise averaging of the unfiltered
+fourth moment on separated images, for every fixed positive
+shrinking exponent. We use \(1/9\) and treat one tangential filter
+and every fixed even moment of the long-time multiplier.
+The positive real parts below are uniform on the selected class.
+The fixed compact families in Theorem~O of \cite{PW} will be
+compared with a different argument in Section~\ref{entropy}.
+
 The next obstruction applies to any bounded smooth family scaled by the indicated power.
 It applies to the angular filter at one endpoint as well as to the unfiltered sum. It
 concerns termwise bounds after expanding a moment. It gives no lower bound for the whole
@@ -1834,7 +1979,7 @@ Section~\ref{sec5} with the same approximation error \eqref{eq13} to the respect
 metrics. Let \(T=T_*=\Lambda^\tau\) with any sufficiently small fixed \(\tau>0\) and
 take \(\nu=\Lambda\). For large \(\Lambda\) there is a set \(\mathcal C\) of lifted
 loops and a tangential filter from Section~\ref{sec2} such that
-\begin{equation}\label{eqO3}
+\begin{equation}\label{eq44}
  \begin{aligned}
  &\sum_{\gamma\in\mathcal C} W_{\gamma,G}\ge e^{cT},\\
  &\sup_{h_0\in\mathcal K}|r_{\gamma,G'_{h_0}}-r_{\gamma',G'_{h_0}}|
@@ -1847,8 +1992,10 @@ at least a fixed positive multiple of the product of its weights, uniformly in t
 perturbation. This holds for every fixed \(m\), with the onset allowed to depend on
 \(m\). It holds with the selected chart filter or with none. Therefore summing absolute
 values of the individual averaged terms costs at least \(c_m e^{2mcT}\), for every
-probability measure on the perturbations. For sufficiently small \(\tau\) depending on
-\(m\), even removing the close-image tuples of \eqref{eq25} at some
+Borel probability law on the chosen approximating family.
+Equivalently one can start with a law on \(\mathcal K\) and a
+Borel map \(h_0\mapsto G'_{h_0}\), as for the linear smoothing above. For sufficiently small \(\tau\) depending on
+\(m\), even removing the close-image tuples of \eqref{eq28} at some
 \(J_*=\beta\log\Lambda\) leaves an exponential lower bound.
 \end{proposition}
 
@@ -1879,7 +2026,7 @@ including smoothing. The selected plateau is still one.
 \paragraph{A common approximation of the lengths.}
 Choose an integer \(M_0\) with \((M_0+1)\gamma_0>4\). The fixed-order real endpoint
 equations \eqref{eq14} give
-\begin{equation}\label{eqO4}
+\begin{equation}\label{eq45}
  r_{\gamma,g+\Lambda^{-\gamma_0}h_0}
   =\sum_{i=0}^{M_0}\Lambda^{-i\gamma_0}
              L_{\gamma,i}(h_0,\ldots,h_0)
@@ -1890,7 +2037,7 @@ Indeed differentiating the vertex equations solves for the highest variation usi
 variations and finitely many short action derivatives. The short geodesic ODE and its
 endpoint inverse control those derivatives by the direction norms in some fixed \(C^b\)
 space. Taking the square root of twice the critical energy on this shell preserves
-polynomial bounds. Thus all the multilinear forms in \eqref{eqO4} have norm bounded by
+polynomial bounds. Thus all the multilinear forms in \eqref{eq45} have norm bounded by
 \(C(1+T)^{C_{M_0}}\) on that space, and the Taylor remainder has the stated bound along
 the whole metric segment. Take \(\tau\) so small that
 \((1+T)^{C_{M_0}}\ll\Lambda^{1/2}\). The approximation \eqref{eq13} changes lengths by
@@ -1902,7 +2049,7 @@ by cutoffs one on the original supports. The real coefficient vector has dimensi
 \(D_1=O(\Lambda^{d\xi})\), with bounded coordinates and basis \(C^b\) norms at most
 \(C\Lambda^{b\xi}\). Smooth boundedness gives a uniform \(C^b\) tail \(O(\Lambda^{-4})\)
 by integrating by parts a sufficiently large fixed number of times \emph{after} choosing
-\(\xi\). Substituting this approximation in \eqref{eqO4} costs \(O(\Lambda^{-3})\).
+\(\xi\). Substituting this approximation in \eqref{eq45} costs \(O(\Lambda^{-3})\).
 
 Each length is now given to \(O(\Lambda^{-3})\) by a polynomial in the same bounded
 coordinates, with at most \(D_2=O((1+D_1)^{M_0})=O(\Lambda^{\tau/4})\) monomials and
@@ -1911,11 +2058,11 @@ to a grid of spacing \(\Lambda^{-3}/[D_2(1+C)^{M_0}]\) where \(C\) bounds the
 coordinates. This changes values by at most \(\Lambda^{-3}\). The logarithm of the
 number of records is \(O(D_2\log\Lambda)=o(T)\). Weighted pigeonholing within the
 selected plateau gives one class with at least \(e^{cT}\) total weight. Two members have
-lengths within \(O(\Lambda^{-3})\) throughout the family. This proves \eqref{eqO3}.
+lengths within \(O(\Lambda^{-3})\) throughout the family. This proves \eqref{eq44}.
 
 \paragraph{The signs in the moment.}
 For the positive sign and this shell the leading coefficient in \eqref{eq20} satisfies
-\begin{equation}\label{eqO5}
+\begin{equation}\label{eq46}
  a_{\gamma,+}=(2\pi)^{-p-1}e^{-i\pi p/2}
        W_{\gamma,G'_{h_0}}\left[f(r'_\gamma/T)+o(1)\right].
 \end{equation}
@@ -1925,43 +2072,1074 @@ integrable exponents and then by differentiation. Cutting off near zero changes 
 expansion by a rapidly decreasing term by integrations by parts away from zero. In
 \(i=0\) of \eqref{eq20} take the constant Taylor term of the smooth amplitude there. The
 factor \(-i\nu\), together with \(U_0=(r')^p W'\) and \((2r')^{-p}\), gives
-\eqref{eqO5}. The linear remainder gains an inverse power by
+\eqref{eq46}. The linear remainder gains an inverse power by
 \(w\chi_+^{-p}=(1-p)\chi_+^{1-p}\) and \eqref{eq22} with the shifted exponent, including
 the zero factor for \(p=1\). The \(F'\) term gains one power too. Away from zero use
 fixed integrations by parts absorbing polynomial costs in \(T\) by reducing \(\tau\).
 The higher transport terms are \(o(W')\) by Section~\ref{sec6.2}. On this shell the long
-cutoff equals one. All weights are comparable to their reference values. Formula
-\eqref{eq32} and its linearization proof give the same leading term after the selected
+cutoff equals one. All weights are comparable to their reference values. The one-sided form of
+\eqref{eq32} gives the same leading term after the selected
 angular filter, whose multiplier is one on this class.
 
-By \eqref{eqO3} the signed phase of every such product differs from zero by
-\(O_m(\Lambda^{-1})\), and the constant factors of phase in \eqref{eqO5} cancel in
+By \eqref{eq44} the signed phase of every such product differs from zero by
+\(O_m(\Lambda^{-1})\), and the constant factors of phase in \eqref{eq46} cancel in
 pairs. This proves the claimed positive real parts. For \(J_*=\beta\log\Lambda\) with
-\(0<\beta<1\) and sufficiently small \(\tau\) the close-image terms in \eqref{eq25} cost
+\(0<\beta<\min(1,64\rho_0/100)\) and sufficiently small \(\tau\)
+the shell has \(L>D\) by \eqref{eq25}, and the close-image terms in \eqref{eq28} cost
 only a polynomial, even using the unfiltered bound. Subtracting their absolute
 contribution proves the assertion also on the separated part.
 
-The smooth rows of \eqref{eq30} fit this obstruction at polynomial
-time, since \(\Lambda^{1/9}F_j\) is bounded in every smooth seminorm.
-Terms outside \(\mathcal C^{2m}\) can still cancel its contribution.
+For the smooth rows of \eqref{eq31}, fix the other rows first.
+The base is then \(g^\circ\) and the reference metric is
+\(S_\Lambda g^\circ\). Take \(h_0=c\Lambda^{1/9}F_j\), bounded
+in every smooth seminorm since \(J_*=o(\log\Lambda)\).
+The actual \(S_\Lambda g^\circ+cF_j\) has the required approximation
+error. All constants are uniform on the fixed compact negative
+families of Section~\ref{sec9}. Terms outside \(\mathcal C^{2m}\)
+can still cancel its contribution.
+
+\subsection{An entropy bound for compact families}\label{entropy}
+
+The common records of \cite[Theorem~O]{PW} compare lengths of
+different loops across a family. Here we compare two metrics for
+the same label. An identity for the squared entries of a moment
+matrix then allows the perturbations to have fixed size. The
+argument works with distinct endpoints, all retained transport
+coefficients and a band-dependent law.
+
+Fix a compact set \(\mathcal K\) of strictly negatively curved \(C^k\) metrics, with \(k\)
+sufficiently large, or a compact subset of \(\mathcal G^\infty\). Allow any Borel probability
+law on it, possibly depending on \(\Lambda\). Take the band approximations \(G=S_\Lambda g\)
+from Section~\ref{sec5} and \(T=\Lambda^\tau\) with \(\tau>0\) sufficiently small depending
+only on the fixed orders in Sections~\ref{sec5}--\ref{sec6}. Fix endpoints \(x,z\) and a
+nonnegative Gevrey class two time factor \(F(t)=F_0(t/T)\) with \(F_0\) supported in
+\((a,b)\subset(0,1)\) and positive on an interval there. Take \(\nu=\Lambda\). This may be a
+shell cut out of a positive portion of the transform in \eqref{eq2}.
+
+In the positive sign of \eqref{eq19}, omit \(\Lambda^p/T\). Let \(V_\gamma(g)\) denote each
+resulting complex term, including its exponential and \emph{all} the retained transport
+corrections. Use lengths in \([aT/2,2T]\) in \(G\), extending the vector by zero in a common
+finite list of deck labels. We may use the unfiltered terms or a single output angular plateau
+as described below. For ordered \(m\)-tuples put \(V_A=\prod_{\gamma\in A}V_\gamma\).
+
+\begin{proposition}[Absolute moments]\label{entprop} In the smooth case for every sufficiently
+small fixed \(\tau>0\), and in the finite case whenever
+\begin{equation}\label{eq47}
+                   \frac{d}{k-d}<\tau<\tau_*(d),
+\end{equation}
+there is \(c>0\) such that for all sufficiently large \(\Lambda\)
+\begin{equation}\label{eq48}
+ \boxed{\displaystyle
+      \sum_{A,B}\left|\int_{\mathcal K}
+                       V_A(g)\overline{V_B(g)}\,d\mathbb P(g)\right|
+                        \ \ge\ \exp(c m T).}
+\end{equation}
+This holds for the unfiltered sum and for at least one plateau in a polynomial grid, possibly
+depending on the law and band. It holds for every integer \(m\ge1\), with the same onset. Here
+\(\tau_*(d)>0\) is a sufficiently small fixed constant for the analytic estimates and the
+stability estimates below. For very large \(k\), \eqref{eq47} is nonempty. \end{proposition}
+
+The conclusion for just the principal amplitudes uses no transport expansion. The order \(1/k\)
+is therefore a genuine boundary, up to constants at fixed dimension, for applying the triangle
+inequality after averaging individual terms of this moment.
+
+\paragraph{Norm and stability of the vector of terms.}
+
+Use a fixed tangential covector grid at \(x\) of mesh \(\theta=\Lambda^{-\sigma}\), with
+\(n\sigma<1/100\) as in Section~\ref{sec4}. Use smooth nonnegative compact Fourier plateaus
+\(\pi_\zeta\) on a bounded normal interval and tangential balls of radius \(C\theta\), arranged
+so that each covector of every unit cosphere at \(x\) in this family lies on at least one
+plateau. These are ordinary semiclassical multipliers in coordinates with a spatial buffer.
+Truncate at displacement \(\Lambda^{-1+1/16}\) on the actual kernel, just as in \eqref{eq32}.
+For no filter put \(\pi_\zeta=1\). Uniformly for each retained label, with
+\(r_\gamma,W_\gamma\) in \(G\),
+\begin{equation}\label{eq49}
+ V_\gamma(g)=c_p e^{i\Lambda r_\gamma} W_\gamma
+   \big[F_0(r_\gamma/T)\pi_\zeta(d_x r_\gamma)+O(\Lambda^{-1/4})\big],
+ \qquad c_p=(2\pi)^{-p-1}e^{-i\pi p/2}.
+\end{equation}
+For the principal term of \eqref{eq20}, the oscillatory integral of \(\chi_+^{-p}\) against
+\(e^{i\Lambda w}\) is \(e^{i\pi(1-p)/2}\Lambda^{p-1}\) by damping and continuation. A smooth
+cutoff near zero changes this formula by a rapidly decreasing remainder. Evaluate the smooth
+factor at zero. The term with \(F'\) and the linear Taylor error gain a power by
+\(w\chi_+^{-p}=(1-p)\chi_+^{1-p}\) and the proof of \eqref{eq22}. Away from zero use repeated
+fixed integrations by parts. Polynomial costs in \(T\) are absorbed by reducing \(\tau_*(d)\).
+As \(U_0=r_\gamma^p W_\gamma\), the constant is as stated. The higher orders are bounded as in
+Section~\ref{sec6.2}, and the individual plateau convolution has the error in \eqref{eq32}.
+This proves \eqref{eq49}. No errors here are summed absolutely over the full signed ray
+expansion.
+
+Write \(V(g)\) for the vector. There are uniform constants with
+\begin{equation}\label{eq50}
+ \max_{\gamma,g}|V_\gamma(g)|\le e^{-c_1T},\qquad
+ \|V(g)\|_{\ell^2}\le C\sqrt T,\qquad
+       \max_\zeta\|V^{(\zeta)}(g)\|_{\ell^2}^2\ge c_2 T\Lambda^{-n\sigma}.
+\end{equation}
+For no filter the last lower bound is \(c_2 T\). The first bound is Jacobi comparison. The
+second follows from \eqref{eq24}. For the lower bound integrate \(J_z^{-1}\,dV=dr\,d\vartheta\)
+on a closed smaller positive shell of width comparable to \(T\). Cover the shell by translates
+of a bounded fundamental region containing a lift of \(x\). Volumes and diameters are uniformly
+bounded, and bounded changes in either endpoint change \(J\) by bounded factors by
+Section~\ref{sec7.1}. The sum of \(W_\gamma^2\) over the slightly larger positive shell is
+therefore at least \(cT\). Assign its labels to plateaus and pigeonhole over
+\(O(\Lambda^{n\sigma})\) choices. The squared error in \eqref{eq49} is \(O(\Lambda^{-1/2}T)\).
+This proves \eqref{eq50}.
+
+For two metrics with \(\|g-g'\|_{C^0}\le e_0=c_3/(\Lambda T)\), direct comparison of lengths and \eqref{eq13} give
+\[
+ \Lambda|r_\gamma(g)-r_\gamma(g')|\le C c_3+o(1)
+\]
+on the relevant shells, for a common pair of lifts. The constants below are uniform for all
+such pairs. By interpolation of \(C^0\) and \(C^k\) the metrics are \(O(e_0^{1-4/k})\) apart in
+\(C^4\), using a large fixed \(k\) in the smooth case. This follows also by Taylor finite
+differences at scale \(e_0^{1/k}\). Smoothing adds \(O(\Lambda^{-D_0})\). Their linear
+interpolation remains strictly negatively curved for large \(\Lambda\). Equations
+\eqref{eq14}--\eqref{eq15} and the short interpolants give variation bounds
+\(C(1+T)^{C_d}(e_0^{1-4/k}+\Lambda^{-D_0})\) on \(d_x r_\gamma\) and \(\log W_\gamma\). Reduce
+\(\tau_*\) so these are \(O(\Lambda^{-1/2})\). The plateau costs one more factor
+\(\theta^{-1}\). Thus the nonnegative leading amplitudes without \(c_p\) differ in \(\ell^2\)
+by \(O(\sqrt T\Lambda^{-1/3})\) by \eqref{eq24}, including any changes of list at the endpoints
+since the leading expression vanishes there. The complex errors in \eqref{eq49} are \(O(\sqrt
+T\Lambda^{-1/4})\) in \(\ell^2\). Choose \(c_3\) so all leading phase differences are less than
+\(1/4\) in absolute value. If the chosen plateau attains the lower bound of \eqref{eq50} at the
+first metric, the real part of the inner product is at least \(c_4 T\Lambda^{-n\sigma}\) for
+large \(\Lambda\), by Cauchy--Schwarz on the errors. This estimate does not require the whole
+law to shrink.
+
+\paragraph{Two independent draws.}
+
+A bounded \(C^k\) family has a partition into \(C^0\) diameter \(e_0\) sets with logarithm of cardinality at most
+\[
+          C_k e_0^{-d/k}\log(2/e_0).
+\]
+In a finite atlas divide into cubes of side \(c e_0^{1/k}\), approximate each coefficient by
+Taylor polynomials through degree \(k-1\), and round each scaled coefficient to \(c_k e_0\)
+accuracy. Taking the constants small gives the claim. Refine by the choice of a maximizing
+plateau, using a fixed tie order. This adds \(O(\log\Lambda)\) to the logarithm. Under
+\eqref{eq47} the total is \(o(T)\) since \(d(1+\tau)/k<\tau\). For a compact smooth set choose
+the fixed differentiability order \emph{after} fixing \(\tau\). Some cell has probability at
+least \(e^{-o(T)}\). Use its plateau for the entire average. The unfiltered case needs no
+refinement.
+
+Define \(H_{AB}=\mathbb E V_A\overline{V_B}\). For independent draws \(g,g'\), the exact identity
+\begin{equation}\label{eq51}
+ \sum_{A,B}|H_{AB}|^2
+       =\mathbb E_{g,g'}|\langle V(g),V(g')\rangle|^{2m}
+       \ \ge\ e^{-o(T)}(c_4 T\Lambda^{-n\sigma})^{2m}
+\end{equation}
+uses the event that both draws land in that cell. The integrand is everywhere nonnegative. On
+the other hand \(\max|H_{AB}|\le e^{-2mc_1T}\). Dividing \eqref{eq51} by this bound gives
+\eqref{eq48}, since \(\log\Lambda=o(T)\). The loss in the lower bound from the probability of
+the cell does not grow with \(m\).
+
+This is stronger than comparing the sizes of derivatives in one proposed probe. It includes
+arbitrarily correlated smooth draws and every choice of their scale inside a fixed compact
+family. It permits phase cancellation \emph{before} expanding the moment or between different
+entries of \(H\). The signed sum of all entries can be tiny even when \eqref{eq48} holds. In
+particular, the argument neither rules out a polynomial gain in smooth prevalence nor shows
+that all possible smooth perturbation methods fail.
+
+\section{Testing the critical exponent on small transverse disks}\label{sec13}
+
+We now turn to fixed quotients. A tube test from Section~\ref{sec10}
+averages a quadratic form over a whole tube. For arithmetic
+correspondences it is useful to keep track of the transverse
+frequency and to test on a single slice. We first prove that a
+power saving for every such test suffices, then estimate the
+returns of the tests under the wave and Hecke operators.
+
+Throughout Sections~\ref{sec13}--\ref{sec17}, \(d=2,3\), \(h=1/\lambda\) and the metric is
+fixed and smooth. We first give the local estimate used both for the hyperbolic return problem
+and the Hecke restriction. It applies on every closed smooth metric. Use Section~\ref{sec3}
+with \(\nu=\lambda\), smooth cutoffs and \(|P-\lambda|\le3\). In this section \(\theta\) runs
+over dyadic scales from 1 down to the last scale \(\ge\sqrt h\). Let \(I\) be a frequency cube
+of radius \(O(\theta)\) with a smooth scaled mask \(\psi_I\). Include the products of
+adjacent-scale masks used below. For \(x=(v,y)\) set
+\begin{equation}\label{eq52}
+ W=h/\theta,\qquad R=h/\theta^2,\qquad W^2=hR,\qquad
+ L_{x,I}u=W^{n/2}U(\psi_I z)(v,y).
+\end{equation}
+Here \(L\) denotes a linear functional. The supremum below includes all patches, centers, scales and masks. Let
+\(\mathcal A(u)=\sup_L|Lu|\), \(X(u)=h^{1/Q}\|u\|_Q\). For unit vectors,
+\begin{equation}\label{eq53}
+ \mathcal A(u)\lesssim \sqrt{X(u)},\qquad
+ X(u)\lesssim h^{1/2}+\sqrt{1+|\log h|}\,\mathcal A(u)^{\beta_d},
+              \qquad \beta_2=1/3,\quad\beta_3=1/8 .
+\end{equation}
+
+We prove the two inequalities in turn.
+
+\paragraph{Form of the test.} Write \(Lu=\langle u,f_L\rangle\) with inner product linear in
+the first argument. The support can be kept in a chart of arbitrarily small fixed diameter. In
+coordinates centered at \(x=(v,y)\), with \(\eta_I\) a point of the active cube, the test has
+form
+\begin{equation}\label{eq54}
+ f_L(v',y')=h^{-1}W^{-n/2}
+    e^{i\xi'_0\cdot(y'-y)/h}
+    F_L\big((v'-v)/h,(y'-y)/W\big),
+ \qquad \xi'_0=\phi_y(v,y,\eta_I).
+\end{equation}
+The \(F_L\)'s are uniformly Schwartz. Indeed before the adjoint of \(B\), the test lives on the
+slice \(v\). Put \(\eta=\eta_I+\theta u'\) in \eqref{eq6}. After removal of the linear phase,
+bounded rescaled neighborhoods have uniform derivatives since \(W^2/h\le1,\ W\theta/h=1\). Away
+from the center the \(u'\)-gradient of the phase divided by \(h\) has size comparable to
+\(|y'-y|/W\) by the mixed derivative. Its higher \(u'\)-derivatives have at most this size up
+to constants. Rescaled spatial derivatives after demodulation cost a polynomial in the rescaled
+distance, by Taylor's formula. Repeated integration by parts proves the bounds of every fixed
+order. The adjoint of \(B\) convolves on scale \(h\) with a uniformly Schwartz profile smoothly
+depending on the slice variable. Changing the integration variable to displacement divided by
+\(h\) proves \eqref{eq54}, including the smooth density. In particular \(\|f_L\|_1\lesssim
+W^{n/2}\), \(\|f_L\|_2\lesssim h^{-1/2}\).
+
+For \(s\in[v,v+\epsilon R]\) replace \(z(v)\) in the test by \(z(s)\) while keeping the
+synthesis fixed. The change is \(O(\sqrt{\epsilon R})\) by \eqref{eq6} and the bounded
+normalized functional on \(L^2_\eta\). The kernel on that slice applied to \(Bu(s,\cdot)\) is
+bounded by
+\(C_N W^{-n/2}(1+|y'-y(s)|/W)^{-N}\), where
+\(\phi_\eta(s,y(s),\eta_I)=\phi_\eta(v,y,\eta_I)\).
+The same proof applies since the change in gradient across the cap due to the moving center is
+\(O(\theta |s-v|)\lesssim W\). Average in \(s\) and apply H\"older with \(Q\) on this region.
+The cost is
+\[
+ C(\epsilon R)^{-1/Q} W^{n(1/2-1/Q)}\|Bu\|_Q
+            \lesssim \epsilon^{-1/Q} X(u).
+\]
+Use \(\epsilon=X(u)\) when small, and the uniform bound from \eqref{eq6} otherwise. This gives the first inequality of \eqref{eq53}.
+
+\paragraph{Products in dimension two.} Write the square of \(Uz\) as a sum over scales of
+products \(F_{IJ}=U(\psi_I z)U(\psi_J z)\). To do so telescope the near-diagonal masks
+\(D_j(\eta,\eta')=\sum_{|k-l|_\infty\le10}\psi_{j,k}(\eta)\psi_{j,l}(\eta')\)
+for a partition by cubes of mesh \(2^{-j}\) and radius at most that mesh in the maximum norm.
+Use \(D_0=1\) on the patch and \(D_{j-1}=1\) on the support of \(D_j\). Expand
+\(D_{j-1}(1-D_j)\) using the finer partition and keep the last \(D_j\). Pairs at each scale
+have bounded degree, separation \(\asymp\theta\) except at the bottom and diameter
+\(O(\theta)\). Write \(m_I=\|\psi_I z\|_{H^1_v L^2_\eta}\), \(w_{IJ}=m_Im_J\), so \(\sum
+w_{IJ}\lesssim1\). Each product has sup norm at most \((\theta/h)^n\mathcal A^2\).
+
+For \(n=1\) we have
+\begin{equation}\label{eq55}
+ \Big\|\sum a_{IJ}F_{IJ}\Big\|_2
+ \lesssim \theta^{-1/2}\Big(\sum |a_{IJ}|^2w_{IJ}^2\Big)^{1/2}.
+\end{equation}
+The full input on \((\eta,\eta')\) has \(H^1_v L^2\) bounded by the last square root by overlap
+and the product rule. Integrate its \(v\)-derivative as in \eqref{eq8}. For fixed data in the
+separated terms change to \(((\eta+\eta')/2,(\eta-\eta')^2/4)\) on each ordering. The summed
+phase is smooth up to the diagonal by evenness. Its mixed columns there are
+\(2\phi_{x\eta},\phi_{x\eta\eta}\), independent by the curvature of the ellipse. The normalized
+two-variable transform is \(L^2\) bounded by the adjoint product, and the Jacobian costs
+\(\theta^{-1/2}\) in the data norm. At the bottom use the mean and half-difference directly.
+Fixed difference and fixed \(v\) give the one-dimensional slice estimate, and Cauchy--Schwarz
+in the difference costs \(C h^{-1/2}\theta^{1/2}\lesssim\theta^{-1/2}\) including
+normalization. This proves \eqref{eq55}. Interpolate with the \(\ell^1\to L^\infty\) estimate
+at weight \(2/3\) on \eqref{eq55}. The result for \(a_{IJ}=1\) is \(C h^{-1/3}\mathcal
+A^{2/3}(\sum w_{IJ})^{2/3}\) in \(L^3\).
+
+\paragraph{Products in dimension three.} Here \(r=2\). Take \(l=7/4>5/3\). We need
+\begin{equation}\label{eq56}
+ \|F_{IJ}\|_l\lesssim h^{-n+d/l}\theta^{n-(d+1)/l}w_{IJ}.
+\end{equation}
+At the bottom interpolate the \(L^2\) and the elementary \(L^\infty\) bound
+\((\theta/h)^{n/2}m_I\) for each factor. For separated pairs use the rescaling in
+Section~\ref{sec3.2} with \(\Delta\) comparable to \(\theta\), taking the center at the first
+cube. All phases and amplitudes are now uniformly smooth. There is a simple way to avoid losing
+the number of output cells in that proof. For fixed data first partition the ordinary Fourier
+transform of each rescaled input into cubes of side \(K=\theta^2/h\) centered at \(-K j\), with
+\(L^2\) sizes \(b_j,b'_j\). Keep the enlarged cutoff on each input in the operator. In cell
+\(k\), bounded \(|k-j|,|k-j'|\) give the bilinear bound \(C K^{-d/l} b_j b'_{j'}\) after
+modulation. For distant \(j\) integrate against each Fourier mode in the rescaled input. The
+modulated frequency dominates the phase gradient by \(cK|k-j|\), so the sup norm is at most
+\(C_N K^{n/2-N}(1+|k-j|)^{-N}b_j\). A near factor has crude sup norm \(O(b_j)\). Thus the
+product costs \(C K^{-d/l}(w*b)_k(w*b')_k\) on that cell with \(w_j=(1+|j|)^{-n-2}\). Sum by
+Cauchy--Schwarz and Plancherel. Input scaling, normalization and output measure give
+\(h^{-n}\theta^n\theta^{n/l}\), proving \eqref{eq56} after integrating the two data derivatives
+as in \eqref{eq8}.
+
+\paragraph{Square summation.} Here is the square summation at a single scale. On each \(y\)-box
+of side \(W\) centered at \(y_0\), multiply by a smooth enlarged cutoff and remove the
+modulation \(2\phi_y(v,y_0,\eta_I)\cdot(y-y_0)/h\). The \(L^l\) bound \eqref{eq56} holds also
+after any fixed number of \(W\partial_y\)'s, summed in \(l\)-th power over the boxes. Indeed
+first remove the nonlinear phase \(2\phi(v,y,\eta_I)/h\). Derivatives insert smooth amplitudes
+involving
+\(\theta^{-1}(\phi_y(v,y,\eta)-\phi_y(v,y,\eta_I))\)
+with bounded rescaled derivatives on both input cubes. These obey the same bound including the
+slice argument at the bottom. The residual modulation has bounded scaled positive derivatives
+since \(W^2/h\le1\). Use bounded overlap. In the rescaled coordinate \((y-y_0)/W\), split each
+demodulated product into smooth dyadic Fourier pieces of sizes \(2^j\), including the low ball.
+The \(L^l\) estimate gains \(C_N 2^{-jN}\) by the differentiated bounds, and the sup estimate
+stays valid by convolution. Interpolate to \(L^2\), keeping box measures. Since
+\(n-(d+1)/2=0\), each pair costs
+\(C_N 2^{-jNl/2}h^{-1/2}\mathcal A^{2-l}w_{IJ}^{l/2}\).
+After the modulations are restored the overlap of these frequency supports is \(O(2^{jn})\) by
+the inverse mixed derivative. Plancherel on each box's extended functions, integration in
+\(v\), and \(\sum w_{IJ}^l\lesssim1\) give a summable series for large \(N\). Restrict back to
+the boxes. This proves the scale bound \(C h^{-1/2}\mathcal A^{1/4}\) in \(L^2\).
+
+In either case sum the logarithmically many scales, take square roots, and apply
+\eqref{eq5}--\eqref{eq6}. This proves \eqref{eq53}. In particular a power at \(Q\) is
+equivalent to a power on \(\sup_L\|L E\|\). This equivalence does not require a choice of
+eigenbasis.
+
+\section{A finite sum for the tested wave, including polynomial times}\label{sec14}
+
+Let \(X=\Gamma\backslash\mathbb H^d\) be compact, of curvature \(-1\). Use the real spectral
+parameter \(s\ge0\) with \(P^2=s^2+p^2\), together with the finitely many exceptional
+parameters \(i a_j\), \(a_j>0\). Write \(\nu=(\lambda^2-p^2)^{1/2}\) and
+\[
+ D_\nu(s)=\prod_{a_j\ {\mathrm{distinct}}}\frac{s^2+a_j^2}{\nu^2+a_j^2}.
+\]
+Choose \(\rho\) as in Section~\ref{sec2} with \(f=\widehat\rho\) supported in \((-t_0,t_0)\)
+for \(t_0\) small. Use the even entire multiplier
+\[
+ m_t(s)=D_\nu(s)\big[\rho(s-\nu)e^{it(s-\nu)}
+                       +\rho(s+\nu)e^{-it(s+\nu)}\big].
+\]
+Let \(M_t\) denote this operator. Then \(M_0\ge0,\ |m_t|\le m_0\) on the spectrum, including all exceptional parameters. Define
+\[
+ g_t(u)=\frac{1}{2\pi}D_\nu(i\partial_u)
+       [e^{-i\nu u} f(u-t)+e^{i\nu u}f(u+t)].
+\]
+The kernel of \(M_t\) is exactly
+\begin{equation}\label{eq57}
+ \sum_{\gamma\in\Gamma} k_t(d(\widetilde x,\gamma\widetilde y)),\quad
+ k_t(r)=
+ \begin{cases}
+ -\dfrac1{\sqrt2\pi}\displaystyle\int_r^\infty
+        \dfrac{g_t'(u)}{\sqrt{\cosh u-\cosh r}}\,du,& d=2,\\
+ -\dfrac{g_t'(r)}{2\pi\sinh r},& d=3 .
+ \end{cases}
+\end{equation}
+These are finite sums for every finite time. To check the normalization, integrate a radial
+kernel against the eigenfunction \(y^{p+is}\) in upper half space, using \(y=e^u\) and \(\cosh
+r=\cosh u+|x'|^2/(2e^u)\). The one-dimensional Fourier transform acts on the functions
+\[
+ \sqrt2\int_{|u|}^\infty\frac{k(r)\sinh r}{\sqrt{\cosh r-\cosh u}}\,dr
+ \quad(d=2),\qquad
+ 2\pi\int_{|u|}^\infty k(r)\sinh r\,dr\quad(d=3).
+\]
+For the first inversion use the beta integral
+\(\int_a^b ((b-x)(x-a))^{-1/2}dx=\pi\). For the second, differentiate. Evenness gives
+smoothness at the origin. Spherical averages of every lifted eigenfunction solve the same
+radial ODE with initial derivative zero, proving the multiplier identity by unfolding. On the
+cover the spherical spectral resolution gives a positive convolution for \(m_0\), also obtained
+by functional calculus of the shifted Laplacian.
+
+The bound \(\langle M_0 f_L,f_L\rangle\lesssim1\) follows from \eqref{eq6}, with cost
+\(O(1+|j|)\) on neighboring unit bins indexed by \(j\) up to comparable frequencies, then
+Schwartz decay and \eqref{eq54}. It holds also for each lift of the test on the cover. Indeed
+take chart supports and \(t_0\) so small that only the identity contributes to the
+self-pairing. All constants below can use this choice.
+
+For \(r\ge\lambda^{-1}\), on the support at \(t=0\),
+\begin{equation}\label{eq58}
+ k_0(r)=\lambda^p\sum_\pm e^{\pm i\nu r}a_\pm(r),\qquad
+               |\partial_r^j a_\pm|\le C_j r^{-p-j}.
+\end{equation}
+For \(t\ge2\), on \(|r-t|\le 2t_0\), there is the analogous representation with one sign,
+\(a_-(r)=e^{-pt}A(r-t,t)\), with all fixed derivatives in the first variable bounded. A smooth
+cutoff in \(r-t\) can be used. The remaining kernel for \(d=2,\ 0\le r<t-t_0\) away from the
+cut shell is \(O_N(\lambda^{-N}e^{-pt})\) by integrating in \(u\) away from the singularity. In
+using this error we only sum to a fixed multiple of \(\log\lambda\). For the shell formula in
+two dimensions put \(u=r+v\). Factor \(v^{-1/2}\) from the denominator's reciprocal. The
+remaining factor on bounded \(r,v\) has mixed derivatives of order \(j\) bounded by
+\(C_j(r+v)^{-1/2-j}\), and on the large shell by \(C_j e^{-t/2}\) for bounded \(v\). The phase
+left inside is \(e^{\pm i\nu v}\). Split at \(v=1/\nu\) and integrate by parts on dyadic
+intervals above it. The outer intervals gain arbitrary powers of \((\nu v)^{-1}\) and the first
+interval costs \(O(\nu^{-1/2})\) times the derivative bound. The factor \(g_t'\) costs
+\(O(\lambda)\) after demodulation. This gives \eqref{eq58} and the large shell estimates. At
+positive \(t\) the integration near the cone can be restricted smoothly to \(v\le 3t_0\), with
+the remainder estimated away from the singularity.
+
+For \(T\ge1\) let
+\begin{equation}\label{eq59}
+ B_T=\frac1{2\pi T}\int f(t/T)M_t\,dt,\qquad
+ C_L(t)=\langle M_t f_L,f_L\rangle .
+\end{equation}
+Here \(B_T\) denotes a spectral multiplier. Its exact symbol replaces the two exponentials of
+\(m_t\) by \(\rho(T(s\mp\nu))\). Thus \(0\le B_T\le C M_0\), and \(B_T\) majorizes a fixed
+constant times the projector of half-width \(1/(2T)\) about \(\lambda\). For
+\(T=\lambda^\delta\), \(\delta>0\) fixed, the existence of a power saving at \(Q\) for the full
+window is equivalent to
+\begin{equation}\label{eq60}
+        \sup_L\langle B_T f_L,f_L\rangle\lesssim\lambda^{-c}
+                  \quad\text{at all large centers for some }c>0.
+\end{equation}
+For sufficiency cover the required window by boundedly many windows of half the width at
+neighboring centers and use \eqref{eq53} on each. For necessity, use \eqref{eq53} at the
+original \(\lambda\) on each of the \(O(1/T)\)-width bins within \(|P-\lambda|\le3\). Each bin
+is covered by boundedly many comparable prescribed windows. Their \(X\)-bounds apply to the
+whole bin by orthogonality. Sum the squared test bounds against the rapidly decreasing
+multiplier suprema. Outside the fixed band the decay in \(T=\lambda^\delta\) absorbs even the
+crude bound in \eqref{eq54}. The constant 2 in the half-width plays no role.
+
+In \eqref{eq59} all times \(|t|\le T^{1-\epsilon}\) cost \(O(T^{-\epsilon})\) in the tested
+form for any \(0<\epsilon<1\) because \(|C_L(t)|\le C\). In particular an improvement over a
+fixed logarithmic time interval alone cannot prove \eqref{eq60}. Section~\ref{sec17} gives a
+further removal in the arithmetic case which is uniform over the entire polynomial time
+interval.
+
+\newpage
+\section{Open geodesic segments past the absolute counting range}\label{sec15}
+
+\begin{mainthm}[Hyperbolic wave kernels]\label{thmC}
+ For each compact real hyperbolic surface or three-manifold \(X\) of curvature \(-1\) there are \(\varepsilon_X,c_X>0\) such that, for any fixed \(0<\zeta<1\), with a possibly smaller \(c_X\) depending on \(\zeta\),
+\begin{equation}\label{eq61}
+ \begin{aligned}
+ &\sup_{x,y}|M_t(x,y)|\lesssim \lambda^{n-c_X},
+                      &&2\le |t|\le(1+\varepsilon_X)\log\lambda,\\
+ &\sup_L |C_L(t)|\lesssim\lambda^{-c_X},
+                      &&\zeta\log\lambda\le |t|\le(1+\varepsilon_X)\log\lambda .
+ \end{aligned}
+\end{equation}
+The time 2 can be replaced by any fixed lower cutoff larger than \(2t_0\). In particular for any fixed \(\delta>0\),
+\begin{equation}\label{eq62}
+ \limsup_{\lambda\to\infty}
+ \frac{\log\lambda}{\lambda^n}
+ \sup_x E_g(\lambda,\lambda^{-\delta})(x,x)
+   \le\frac{2\pi}{1+\varepsilon_X}
+             \frac{|\mathbb S^{d-1}|}{(2\pi)^d}.
+\end{equation}
+The constants on the right are \(1/(1+\varepsilon_X)\) in two dimensions and \(1/(\pi(1+\varepsilon_X))\) in three. \end{mainthm}
+
+Counting without signs gives \(O(\lambda^p e^{p|t|})\) for the kernel,
+reaching \(\lambda^n\) at the Ehrenfest time \(\log\lambda\)
+in our curvature and frequency normalization.
+
+\subsection{Three independent shells}\label{sec15.1}
+
+A single application of mixing to the wave phase would require
+control of a test with derivatives of order \(\lambda\). Instead,
+cut a segment into three displacements and take an alternating
+difference in the two outer ones. The leading logarithm separates
+and cancels. The remaining derivative in the middle length is on
+the smaller scale \(\lambda e^{-B}\), where \(B\) is the middle
+length. This permits mixing while both endpoints stay fixed. It suffices to work on the
+oriented double cover when necessary, summing over at most two cosets in \eqref{eq57}. Work in
+\(G=\mathrm{SO}_0(d,1)\) with \(o=e_0\) in the hyperboloid model. Write
+\[
+ g=k a_R l,\quad R=d(o,go),\quad
+ \bar g=e^{-R}g=k(P_++zP_0+z^2P_-)l,\quad z=e^{-R},
+\]
+where \(k,l\) are spatial rotations, \(a_R\) is the boost along \(e_1\), \(P_\pm\) project onto
+\((e_0\pm e_1)/\sqrt2=e_\pm\), and \(P_0=1-P_+-P_-\). Denote \(v_g=k e_+\), \(w_g=l^t e_+\).
+Their spatial directions are the direction of \(go\) and the negative of that of \(g^{-1}o\).
+For a bounded-width shell define the positive measure
+\[
+  d\mu_B=e^{-nB}\sum_{\gamma\in\Gamma}
+        \psi(R_\gamma-B)\delta_{(R_\gamma-B,k_\gamma,l_\gamma)}
+\]
+with a smooth compact cutoff, and allow fixed left or right factors in compact sets. Angles are
+taken modulo their joint compact stabilizer. Each direction has cap mass \(O((u+e^{-B})^n)\) at
+radius \(u\) by disjoint ball packing. In particular a strip of width \(u\) in any fixed
+bounded stereographic chart has mass \(O(u+e^{-B})\) by covering.
+
+For the middle shell with no extra factors use
+\begin{equation}\label{eq63}
+ \int F\,d\mu_B
+  =c_\Gamma\int F(s,k,l)\psi(s)e^{ns}\,ds\,dk\,dl
+                  +O(e^{-\eta B}\|F\|_{C^1})
+\end{equation}
+with some \(\eta>0\), for smooth invariant tests. We use \cite[Theorem~1.1]{SW}. A cocompact lattice in this
+group is Zariski dense, and on the compact frame bundle the
+normalized Bowen--Margulis--Sullivan measure is Haar probability.
+Thus the theorem gives exponential mixing with a fixed derivative loss. Smooth the two lattice
+ends with probability bumps of radius \(u_0\) at the identity. The offsets and angles modulo
+the ambiguity change by \(O(u_0)\) with a uniform constant. Indeed the directions come from
+normalized \(go,g^{-1}o\). The remaining rotation is the partial isometry
+\(\Pi_{\mathrm{out}}g\Pi_{\mathrm{in}}\) between their spatial orthogonal complements. Both
+\(g\Pi_{\mathrm{in}}\) and \(\Pi_{\mathrm{out}}g\) are bounded, so its derivative under \(g'=H
+g+g J\) for bounded Lie algebra elements is bounded. These data have smooth local inverses by
+local orthonormal frames. Packing therefore bounds the normalized smoothing error by \(C
+u_0\|F\|_{C^1}\). Unfolding pairs of periodized bumps gives a matrix coefficient at \(k a_{B+s}
+l\) integrated against the shell test with polar density proportional to \(\sinh^n(B+s)\).
+Exponential mixing bounds its difference from the product of means by \(C u_0^{-C}e^{-\eta_1
+B}\), since fixed Sobolev norms of the bumps grow polynomially. Take \(u_0=e^{-\eta_2 B}\) for
+small enough \(\eta_2>0\). This proves \eqref{eq63}.
+
+Fix a small \(\kappa_1\in(0,1/10)\) with \(\eta(1-\kappa_1)>3\kappa_1\). Take \(t>0\) with
+\(t\ge(1-\kappa_1/4)\log\lambda\), initially bounded by \(2\log\lambda\), and
+\[
+ B=(1-\kappa_1)\log\lambda,\qquad a=(t-B)/2,\qquad
+ K=\nu e^{-B}\asymp\lambda^{\kappa_1}.
+\]
+For \(x=h_x o,\ y=h_y o\) choose the lifts in a compact set. The part of \eqref{eq57} on the
+shell, divided by \(\lambda^p e^{pt}\), is of the form
+\begin{equation}\label{eq64}
+ \mathcal I=\int H(A,B_1,C)e^{-i\nu r(A B_1 C)}
+                 \,d\mu_a^x(A)\,d\mu_B(B_1)\,d\mu_a^y(C),
+\end{equation}
+where \(r(g)=d(o,go)\), \(A=h_x^{-1}\gamma_1,\ B_1=\gamma_2,\ C=\gamma_3 h_y\).
+The amplitude and its fixed derivatives in offsets and rotations are bounded. Its support has \(w_A^t v_{B_1}, w_{B_1}^t v_C\ge c>0\).
+
+To verify this formula, choose \(\chi_0\) smooth compactly supported on the cover with
+\(\sum_\gamma\chi_0(\gamma^{-1}q)=1\). Insert the partition at distances \(a\) from the two
+ends of the segment. The partition labels in order are \(\gamma_1,\gamma_1\gamma_2\), leaving
+the third factor determined by the original label. Triangle inequalities put the three lengths
+within fixed offsets of \(a,B,a\). Use shell cutoffs equal to one there. With \(g=A B_1 C\),
+\(r=r(g)\), the arguments of the partition factors are
+\[
+ \frac{\sinh(r-a)}{\sinh r} A^{-1}o+
+       \frac{\sinh a}{\sinh r} B_1 C o,\qquad
+ \frac{\sinh a}{\sinh r} B_1^{-1}A^{-1}o+
+       \frac{\sinh(r-a)}{\sinh r} C o.
+\]
+The rank-one expansion of \(e^{-R_A-R_{B_1}-R_C}\cosh r=o^t\bar A\bar B_1\bar C o\), bounded
+below on the shell, gives both contraction lower bounds. Insert slightly enlarged smooth
+cutoffs for them. In the last display the large exponential factors cancel directly after the
+lengths are extracted, giving the uniform smoothness. Also \(r-R_A-R_{B_1}-R_C\) is uniformly
+smooth on these sets by the inverse hyperbolic cosine formula. This proves \eqref{eq64}, since
+\(2a+B=t\) and \(n=2p\).
+
+\subsection{Cancellation in the middle displacement}\label{sec15.2}
+
+Square twice by Cauchy--Schwarz in the two outer variables, using H\"older first over the
+middle variable. The fourth power of \eqref{eq64} is bounded by a constant times the integral
+of the four-corner product of the amplitudes with phase \(-\nu\Delta r\), the alternating
+difference in \(A,A'\) and \(C,C'\), all four variables independent with their shell measures.
+The middle variable is shared. For example at fixed middle variable first square using
+Cauchy--Schwarz in \(A\), expand in \(C,C'\), then square using Cauchy--Schwarz in this pair.
+This integral is nonnegative before estimating it.
+
+Write \(s=R_{B_1}-B\). On the product support,
+\begin{equation}\label{eq65}
+ \nu\Delta r=K e^{-s}
+       (X_k(w_A)-X_k(w_{A'}))\cdot(Y_l(v_C)-Y_l(v_{C'}))
+               +O_{C^2}(K(e^{-a}+e^{-B})).
+\end{equation}
+Here \(X_k(w)=P_0 k^t w/(w^t k e_+)\), \(Y_l(v)=P_0 l v/(e_+^t l v)\), rotated stereographic
+charts away from their poles. For the expansion take the log of \(2o^t\bar A\bar B_1\bar C o\),
+the arcosh correction having size \(O_{C^2}(e^{-2t})\). At \(z_{B_1}=0\) the argument of the
+logarithm factors, so the alternating difference of the logarithm vanishes exactly. The
+derivative of its log in \(z_{B_1}\) is the dot product of the transverse ratios with
+\(w_A,v_C\) replaced by \(\bar A^t o,\bar C o\). Replacing these by their rank-one limits costs
+\(O_{C^2}(e^{-a})\). The second-order term costs \(O_{C^2}(e^{-2B})\) before multiplication by
+\(\nu\). This proves \eqref{eq65} including angular and offset derivatives. Bounds on slightly
+enlarged good supports suffice for zero extension of the integrand.
+
+Use \eqref{eq63} after differencing. The error is \(O(e^{-\eta B}(1+K))\). The remainder in
+\eqref{eq65} need not be small in absolute value. Put \(u=\lambda^{-\kappa_1/16}\). For fixed
+rotations, the first difference of charts has length \(<u\) on mass \(O((u+e^{-a})^n)\).
+Otherwise the dot product has modulus \(<u^2\) on mass \(O(u+e^{-a})\) by the strip bound in
+the second chart, holding \(C'\) fixed. On the complement the first derivative in \(s\) has
+modulus \(\gtrsim K u^2\), and the second is at most a constant times the first in absolute
+value since \(e^{-a}+e^{-B}=o(u^2)\). Integration by parts in \(s\) costs \(O((K u^2)^{-1})\).
+All these exceptional conditions are independent of \(s\). This gives
+\begin{equation}\label{eq66}
+           |\mathcal I|\lesssim \lambda^{-\kappa_1/64}.
+\end{equation}
+Thus for \(t\le(1+\varepsilon_X)\log\lambda\), with \(\varepsilon_X\) sufficiently small, the
+first bound of \eqref{eq61} follows. For \(t\le(1-\kappa_1/4)\log\lambda\) use the unsigned
+count. Negative times follow by conjugation.
+
+\subsection{Packet bounds and a local spectral consequence}\label{sec15.3}
+
+For the second estimate take \(t>0\) and denote by \(c_0>0\) an exponent in the first estimate
+valid through a preliminary upper endpoint \(1+\varepsilon_0\). Choose
+\(0<\gamma<\min(1/10,c_0/(2p))\), then reduce \(\varepsilon_X<\min(\varepsilon_0,\gamma/4)\).
+At \(R\le h\lambda^\gamma\) the \(L^1\) bounds of \eqref{eq54} give
+\(C W^n\lambda^{n-c_0}\lesssim\lambda^{p\gamma-c_0}\).
+For \(R>h\lambda^\gamma\) use \eqref{eq54} at both ends in \eqref{eq57}. Each shell label costs
+\(O(R^p e^{-pt})\). Unless each of the two endpoint directions at the centers is in a bounded
+union of caps of radius \(u=C\theta\lambda^\xi\), with \(0<\xi<\gamma/16\), its cost gains any
+prescribed inverse power of \(\lambda\).
+
+Here are details of the directional test. Linearize the phase at the centers in the scaled
+coordinates in \eqref{eq54}, keeping the nonlinear part in the integrand. The positive
+derivatives of order at least two in these variables are bounded since \(\lambda W^2\le1\). In
+fact distance between two lifted chart points at distance at least a fixed constant has bounded
+derivatives to every fixed order uniformly in the isometry. In the hyperboloid formula divide
+the argument of arcosh by the exponential of the central distance. The resulting expression is
+bounded below on small charts and has bounded derivatives by the Cartan formula. The first
+derivative of the Taylor remainder thus grows at most linearly in the scaled variables,
+absorbed by the Schwartz bounds. Integrating the linear tangential modulations by parts proves
+the assertion since \(\lambda W=1/\theta\). Tangential covectors near \(\xi'_0\) or its
+negative determine at most two caps with comparable radius, by the simple graph construction in
+Section~\ref{sec3}. Terms off the shell in dimension two use the rapidly decreasing estimate
+after \eqref{eq58}. Only polynomially many labels occur in this time range.
+
+For two endpoint caps the number of shell labels is \(O_X((1+e^{t/2}u)^{2n})\). Indeed at the
+midpoint insert a translate of a fixed bounded fundamental region. Each half gives a label in a
+shell at \(t/2+O(1)\) about the corresponding endpoint with cap enlarged by \(O(e^{-t/2})\).
+The pair of relative labels determines the original one. Pack orbit balls at each end. Thus the
+contribution is
+\[
+ \lesssim R^p e^{-pt}+\lambda^{2n\xi}(h^2 e^t/R)^p .
+\]
+This saves a power throughout the stated interval. The first term uses
+\(t\ge\zeta\log\lambda\), and the second uses \(2n\xi<p(\gamma-\varepsilon_X)\). This proves
+\eqref{eq61}.
+
+To prove \eqref{eq62}, take \(S=(1+\varepsilon_X)\log\lambda\). Use the even nonnegative spectral multiplier
+\(D_\nu(s)(\rho_1(S(s-\nu))+\rho_1(S(s+\nu)))\)
+where
+\(\rho_1(v)=|\int_{-1/2}^{1/2} b_1(u)e^{ivu}\,du|^2\)
+and \(b_1\) is real, smooth, compactly supported inside that interval and of integral one. Its
+value on the target window is at least \(1-o(1)\). The identity in \eqref{eq57} contributes
+\[
+ \frac{|\mathbb S^{d-1}|}{(2\pi)^d}\,
+       \frac{\lambda^n}{S}\left(2\pi\int b_1^2+o(1)\right).
+\]
+Indeed the radial densities on the positive line are \(s^2/(2\pi^2)\) and \(s\tanh(\pi
+s)/(2\pi)\), respectively in dimensions three and two. These follow at \(r=0\) from
+\eqref{eq57}, in two dimensions by \(\int_0^\infty\sin(su)/\sinh(u/2)\,du=\pi\tanh(\pi s)\)
+(expand the geometric series and use the partial fractions of \(\tanh\)).
+
+In the other terms insert a smooth bounded-overlap partition of the transform variable into
+intervals of small fixed size. Pieces near zero inside the injectivity radius do not
+contribute. Each remaining inverse transform has the shell estimates of Section~\ref{sec14}
+with the extra factor \(1/S\), by the same derivative proof with \(f(u-t)\) replaced by a
+translated cutoff times \(\widehat\rho_1(u/S)\). The proof of the first bound in \eqref{eq61}
+uses only these uniform derivative bounds. At bounded positive times one may also count
+directly. End intervals can be centered at or below \(S\). Summing \(O(S)\) intervals costs
+\(O(\lambda^{n-c_X})\). Approximate the interval indicator in \(L^2\) by the \(b_1\)'s after
+taking the limsup. This proves \eqref{eq62}.
+
+\section{Unit windows on Hecke subspaces}\label{sec16}
+
+Use a quaternion division algebra \(\mathfrak B/F\) and a maximal order \(\mathcal O\). In
+dimension two \(F\) is totally real and the algebra splits at just one real place. In dimension
+three \(F\) has one complex place and the algebra ramifies at all real places. Fix the
+distinguished embedding in \(\mathbb R\) or \(\mathbb C\), respectively. Put \(b_F=[F\overline
+F:F]\) in that embedding. In particular \(b_F=1\) in the totally real and imaginary quadratic
+cases. Take the projective image of the norm-one units congruent to 1 modulo a fixed positive
+rational integer \(N_{\mathrm{lev}}\), including \(N_{\mathrm{lev}}=1\) when torsion free.
+Assume the resulting group is torsion free. It gives a closed quotient by the classical
+arithmetic lattice theorem, and one can always use a sufficiently deep principal level.
+
+Here are level-one examples for \(F=\mathbb Q\) and \(F=\mathbb Q(i)\). In the rational case
+use reduced discriminant 39, since both possible elliptic quadratic fields split at 13. In the
+Gaussian case ramify at one prime over 13 and one over 5. A noncentral torsion lift has trace a
+real Gaussian integer of modulus less than 2. Trace zero would split its polynomial over \(F\),
+and for trace \(\pm1\) the field obtained by adjoining \(\sqrt{-3}\) splits at the chosen prime
+over 13. Neither is possible in a division algebra ramified there. These examples use the
+classical classification by ramified places \cite{Voight}.
+
+Put
+\[
+  Y=\lambda^{1/(100 b_F)}.
+\]
+Use one prime ideal above each rational prime in \([Y,2Y]\) splitting completely in the normal
+closure over \(\mathbb Q\) of the narrow ray class field for \(N_{\mathrm{lev}}\). Exclude
+primes of the level and ramification. Each such prime splits completely in \(F\), and the
+chosen ideal has a totally positive generator \(\pi\equiv1\bmod N_{\mathrm{lev}}\) by ray class
+reciprocity. Fix one such generator per ideal. Write \(\mathfrak P\) for the resulting set of
+generators and \(P_0=|\mathfrak P|\). Then \(P_0\asymp Y/\log Y\) by Chebotarev for this fixed
+extension. In particular we never select two primes above the same rational prime. In the
+Gaussian level-one case these are the primes \(1\bmod 4\) with a choice of side. Here \(N\) is
+the absolute field norm. For a product \(m\) of the chosen generators write \(T_m\) for the
+normalized correspondence summing \emph{all} elements of \(\mathcal O\) of reduced norm \(m\)
+congruent to 1 modulo \(N_{\mathrm{lev}}\), modulo left multiplication by the indicated
+norm-one group, with factor \(N(m)^{-1/2}\). Put \(T_1=1\).
+
+Use a simultaneous orthonormal eigenbasis \(e_j\) for \(P\) and the commuting self-adjoint
+\(T_\pi\)'s. Denote the \(T_\pi\)-eigenvalue by \(\lambda_j(\pi)\). A pattern is the tuple
+\((\lambda_j(\pi))_{\pi\in\mathfrak P}\). Put
+\[
+ v_j=(\lambda_j(\pi),\lambda_j(\pi)^2-1)_{\pi\in\mathfrak P}
+                    \in\mathbb R^{2P_0}.
+\]
+For a subspace \(V\subset\mathbb C^{2P_0}\) of dimension \(D_1\) and \(B>0\), let \(\mathcal
+H(V,B)\) be the span inside \(|P-\lambda|\le1\) of those joint vectors for which
+\(\|\operatorname{proj}_V v_j\|\ge B\).
+
+\begin{mainthm}[Hecke subspaces]\label{thmD}
+ Uniformly in \(V,B\), and on every subspace of \(\mathcal H(V,B)\),
+\begin{equation}\label{eq67}
+ \begin{aligned}
+ \sup_{\|u\|_2=1}\mathcal A(u)^2&\lesssim \min(1,D_1/B^2),\\
+ \lambda^{-1/Q}\|u\|_Q&
+ \lesssim \lambda^{-1/2}+\sqrt{\log\lambda}\,
+                    \min(1,D_1/B^2)^{\beta_d/2} \end{aligned}
+\end{equation}
+for unit \(u\). In particular the span of any \(J\le P_0^{1-\epsilon}\) distinct simultaneous
+Hecke eigenvalue patterns enjoys every gain \(0<\eta<\epsilon\beta_d/(200 b_F)\) at \(Q\) and
+above on the whole unit window and all smaller windows. Here \(0<\epsilon\le1\) is fixed. No
+simplicity or bound on the dimension of an individual pattern is required. \end{mainthm}
+
+To see the consequence for \(J\) patterns, choose \(V\) spanned
+by their vectors and take \(B^2=3P_0/4\). Indeed \(\|v_j\|^2\ge3P_0/4\) by
+\(x^2+(x^2-1)^2=(x^2-1/2)^2+3/4\). The span of \(J\) specified vectors \(v_j\) has dimension at
+most \(J\). The more general bound \eqref{eq67} can also include many distinct patterns with a
+common large component.
+
+There is a stronger upper-branch conclusion. In \eqref{eq5}--\eqref{eq6} reconstruct with the
+coarsest masks of \eqref{eq52}, where \(W=h\) and the number of masks is bounded. Scaled
+Sobolev embedding from an \(O_{H_h^m}(h)\) error costs \(O(h^{1-d/2})\) in the sup norm. Thus
+\(h^p\|u\|_\infty\lesssim\mathcal A(u)+h^{1/2}\). Interpolating with \eqref{eq67} gives, on the
+span with \(J\le P_0^{1-\epsilon}\),
+\begin{equation}\label{eq68}
+ \|u\|_q\lesssim_\eta \lambda^{s(q)-\eta},\qquad
+ 0<\eta<\frac{\epsilon}{200b_F}
+             \left(1-\frac{Q}{q}(1-\beta_d)\right),\qquad Q\le q\le\infty.
+\end{equation}
+In particular in dimension three the gains at 4 and 6 can be any values strictly below
+\(\epsilon/(1600b_F)\) and \(\epsilon/(480b_F)\), respectively. These two exponents concern the
+specified arithmetic subspaces.
+
+\subsection{Algebra of the correspondences}\label{sec16.1}
+
+The proof of Theorem~\ref{thmD} has three steps. The local
+lattice calculation gives the multiplication rule. A near return
+of a packet must either move its center very little or bring a
+geodesic close to another prescribed geodesic. We count both kinds
+of return and apply the bounds to the Gram matrix of Hecke
+translates of one test.
+
+We first justify the normalization. At a good finite place the local maximal order is
+\(M_2(\mathcal O_{F,\pi})\). Left orbits of matrices of fixed determinant are row sublattices
+of the prescribed index over this discrete valuation ring. All choices at the finite set of
+primes occur together. Indeed take a quaternion over \(F\) of the given reduced norm by the
+reduced norm theorem, since \(m\) is positive at all ramified real places. At each finite place
+choose an integral quaternion of that norm representing the desired orbit, taking units outside
+the prime divisors. At primes of the level impose congruence to 1 as well. Locally
+\(\operatorname{diag}(1,m)\) suffices in the split case. At a division place use an unramified
+quadratic subfield, whose integers lie in the unique maximal order. The local norm on its
+principal units surjects level by level because its linearization on each successive residue
+quotient is the surjective residue field trace. The local left multipliers from the quaternion
+over \(F\) have norm one and are integral almost everywhere. Strong approximation for the
+norm-one group off infinity, applicable since the real group is noncompact, puts an
+\(F\)-rational norm-one multiplier in these open left cosets, using the principal congruence
+subgroup at the level primes. Equality of the resulting local orbits at all finite places gives
+a global integral norm-one left ratio. This proves the assertion and finiteness. These are the
+classical reduced norm and strong approximation theorems for quaternion algebras
+\cite{Voight,PR}.
+
+The correspondences act by evaluation at the images under the archimedean matrices, normalized
+to determinant one projectively. They commute with \(P\) by local isometry. Inversion of the
+double cosets is the quaternion adjugate up to scalar, a bijection of the same norm set, giving
+self-adjointness by change of variables. For coprime norms the intermediate row lattice is
+unique, and at a power \(\pi^{j+1}\) the intermediate index-\(N(\pi)\) superlattice is unique
+for cyclic quotient and has \(N(\pi)+1\) choices otherwise. More explicitly an index-\(N(\pi)\)
+sublattice of the ambient lattice containing the final one corresponds to a hyperplane in the
+reduction of the quotient. The noncyclic case occurs precisely when the final matrix is
+divisible by \(\pi\). The product therefore gives
+\begin{equation}\label{eq69}
+ T_m T_l=T_{ml}\ ((m,l)=1),\qquad
+ T_\pi T_{\pi^j}=T_{\pi^{j+1}}+T_{\pi^{j-1}}\quad(j\ge1).
+\end{equation}
+In particular \(T_{\pi^2}^2=T_{\pi^4}+T_{\pi^2}+1\). The scalar factor in the divisible part
+acts trivially on hyperbolic space. Division by \(\pi\) preserves the chosen congruence since
+\(\pi\equiv1\bmod N_{\mathrm{lev}}\). At level one the norm-one orbits include the central
+signs. At higher level all counts use the group before projectivizing, which automatically
+imposes the allowed signs. These formulas prove the assertions about the basis.
+
+\subsection{Two counting bounds}\label{sec16.2}
+
+Let \(m\) be a product of at most four of the chosen prime generators with repetitions.
+Consider projective lifts \(g_\alpha\) of \(\alpha\in\mathcal O\),
+\(\operatorname{nrd}(\alpha)=m\), in a fixed compact set of the real Lie group. We count modulo
+sign, before taking left orbits. Put
+\[
+                        u_0=\lambda^{-1/8}.
+\]
+There are at most \(C N(m)\) lifts. The number of left classes is \(\prod_{\pi^e\parallel
+m}(1+N(\pi)+\cdots+N(\pi)^e)\) by triangular bases of row lattices. Each class has boundedly
+many representatives in a fixed compact set by discreteness. Imposing the level congruence only
+restricts the lifts in the counting arguments below. We claim the following bounds, with
+constants also uniform for points in a fixed compact set and geodesics meeting such a set.
+
+\begin{enumerate}
+\item At most \(C\) lifts take a prescribed point within \(C u_0\) of a prescribed point.
+\item At most \(C\) lifts take a prescribed oriented geodesic within \(C u_0\) of a prescribed
+oriented geodesic, measured in smooth local coordinates on the space of oriented geodesics. The
+assertion also holds for unoriented lines by splitting signs.
+\end{enumerate}
+
+For the second claim fix a member \(\alpha_0\) of a nonempty set and take ratios
+\(g_{\alpha_0}^{-1}g_\alpha\). These are within \(O(u_0)\) of the line stabilizer on a compact
+set. This follows from smooth local sections for the action on lines, uniformly on compact
+sets. Its inverse image in \(SL_2\) is abelian, conjugate to a diagonal group. The same
+argument works for point stabilizers in dimension two, which lift to conjugates of \(SO(2)\).
+Thus the additive commutator of two such normalized matrices is \(O(u_0)\). The integral
+representatives \(\alpha_0^\#\alpha\), with \(\#\) the adjugate, equal \(m\) times these
+matrices for consistent choices of determinant roots. Their commutators belong to the order and
+have size \(O(|m|^2u_0)\) at the distinguished embedding. At every other archimedean place
+\(v\) (apart from the conjugate embedding), the norm-one group is compact, so those same
+commutators are \(O(|m|_v^2)\) there. Express them in fixed \(F\)-coordinates and clear a fixed
+common denominator of the order. The absolute norm of each integral coordinate is \(O(N(m)^2
+u_0)=o(1)\), hence zero. The norm argument does not require balanced generators.
+
+If all ratios are central there are at most two choices. Otherwise they lie in the centralizer
+of a noncentral element, a quadratic field over \(F\). Indeed in a division quaternion algebra
+such an element generates a quadratic field and after scalar extension its centralizer consists
+of diagonal matrices in an eigenbasis. The integral representatives are algebraic integers in
+that field with relative norm \(m^2\). Their principal ideals divide \((m^2)\), giving \(O(1)\)
+choices since the number and exponents of primes and the field degrees are bounded. For two
+generators of one ideal the ratio is a unit. All conjugates of a representative have modulus
+between \(c|m|_v\) and \(C|m|_v\) above each archimedean place \(v\), by compactness of the
+normalized matrices and inverses there. The unit has all conjugates bounded. There are
+boundedly many such algebraic numbers even as the field varies by the integer coefficients of
+their minimal polynomials. This proves both abelian cases.
+
+For points in dimension three the stabilizer is nonabelian. For any two members the relative
+trace \(s=\operatorname{trd}(\alpha^\#\beta)/m\) lies in \(m^{-1}\mathcal O_F\) and is
+\(O(u_0)\) from the real axis by proximity to a conjugate of \(SU(2)\). All its conjugates are
+bounded by compactness at the other places. The number \(m\bar m(s-\bar s)\) is integral in
+\(F\overline F\) and has absolute norm at most \(C N(m)^{2b_F}u_0\ll\lambda^{8/100-1/8}=o(1)\).
+Thus \(s\) belongs to the proper subfield \(F\cap\mathbb R\). It is an algebraic integer.
+Indeed any denominator there would extend to at least two primes in \(F\), since every rational
+prime under \(m\) splits completely. Just one prime above it divides \(m\). There are only
+finitely many integral traces with all conjugates bounded. In the Gaussian case this says
+directly that the relative trace is a bounded rational integer. Thus two sufficiently close
+projective elements have relative trace \(2\) or \(-2\). An element with that trace and
+determinant one must be scalar in the division algebra, since there is no nonzero nilpotent. A
+fixed packing in the compact set proves claim 1. The choice of split primes on just one side is
+used at this step.
+
+\subsection{From counting to a uniform quadratic estimate}\label{sec16.3}
+
+For precisely those short products of primes we claim
+\begin{equation}\label{eq70}
+       |\langle T_m M_0 f_L,f_L\rangle|\lesssim N(m)^{-1/2}.
+\end{equation}
+Unfold the kernel \eqref{eq57} and the left classes, using inversion if necessary. This is a
+sum of pairings of the lifted \(f_L\) with its isometric images under the positive radial
+convolution on the cover, times \(N(m)^{-1/2}\). All contributing lifts are in a fixed compact
+set because of support and compactness of chart lifts. Each unnormalized pairing is \(O(1)\) by
+Cauchy--Schwarz in that convolution and Section~\ref{sec14}. Apply the point count to handle
+displacement of the test center at most \(u_0\).
+
+At larger displacement restrict the test to its rescaled box of radius \(\lambda^{1/1000}\) in
+\eqref{eq54}, with smooth truncation. Its complement costs an arbitrarily small inverse power
+even summed over all the lifts by the Schwartz bounds and the cover \(L^2\) multiplier norm.
+The distance on the boxes is at least \(u_0/2\). If \(R\le u_0^2\), the absolute bound
+\eqref{eq58} and \eqref{eq54} give at most \(C(R/u_0)^p\le C u_0^p\) per lift. Since
+\(N(m)u_0^p\lesssim\lambda^{4/100-p/8}\), this suffices.
+
+For \(R>u_0^2\), we have \(\lambda W\ge\lambda^{1/2}u_0\). Unless both tangential frequency
+conditions from \eqref{eq54}, \eqref{eq58} hold at the two centers within \(C u_0\) in unit
+covectors, each pairing is \(O_N(\lambda^{-N})\). To see this, keep the linear phase in the
+scaled variables. A missed condition gives frequency at least \(c\lambda W u_0\ge
+c\lambda^{1/4}\). On the compact lifts with distance \(\ge u_0/2\), derivatives of order
+\(j\ge1\) of the distance are \(O_j(u_0^{1-j})\) by the smooth squared distance or normal
+coordinates. After removal of the linear phase, positive derivatives of the phase on the
+truncated boxes cost at most \(C_j\lambda^{1/1000}u_0^{-1}\), using \(\lambda W^2\le1\).
+Amplitude derivatives use \eqref{eq58} and \(W/u_0=o(1)\). Repeated integration by parts gives
+the assertion, with ample room for the polynomial number of lifts. When both conditions hold,
+at each end the full unit covector is within \(O(u_0)\) of one of two fixed possibilities by
+the simple graph property. The joining segment is tangent at the first end to one of these
+directions up to \(O(u_0)\), and at the other to the image of one of the possibilities up to
+the same error. Mapping tangent vectors to oriented lines is smooth on the compact sets. Thus
+the lift sends one of a bounded number of lines within \(O(u_0)\) of another. The second count
+in Section~\ref{sec16.2} and the individual \(O(1)\) estimate finish \eqref{eq70}.
+
+Put \(w_L=M_0^{1/2}f_L\). Include a second family of indices besides the prime powers,
+\[
+       \mathcal D=\{\pi:\pi\in\mathfrak P\}
+         \cup\{\pi\pi':\pi,\pi'\in\mathfrak P,\ \pi\le\pi'\},
+\]
+in any fixed ordering. For all coefficients,
+\begin{equation}\label{eq71}
+ \bigg\|\sum_{m\in\mathcal D}a_m T_m w_L\bigg\|_2^2
+                         \le C\sum_{m\in\mathcal D}|a_m|^2 .
+\end{equation}
+For first powers alone the diagonal is bounded and off-diagonal entries cost \(O(1/Y)\) by
+\eqref{eq69}--\eqref{eq70}. For the homogeneous degree-two family the Gram entries cost
+\(O(1)\) on the diagonal, \(O(1/Y)\) for distinct products sharing a prime and \(O(1/Y^2)\) for
+coprime products. Indeed expand at each shared prime by \eqref{eq69}. The surviving degrees are
+at least two in the second case, exactly four in the last. Each row has \(O(P_0)\) neighbors of
+the second kind and \(O(P_0^2)\) of the last. Schur works separately in each degree. Join the
+two estimates by the triangle inequality, avoiding an absolute cross-degree row sum. This bound
+also holds after \emph{any} common contraction on the output. Use the prime and prime-square
+columns in \eqref{eq71}, expand in the eigenbasis and sum over an orthonormal basis of \(V\).
+It gives
+\[
+ \sum_j m_0(s_j)|\langle e_j,f_L\rangle|^2
+              \|\operatorname{proj}_V v_j\|^2\lesssim D_1.
+\]
+The multiplier is bounded below on the unit window for all large \(\lambda\), by continuity and
+the choice of \(\rho\). This proves \eqref{eq67} by Cauchy--Schwarz and \eqref{eq53}, including
+the uniformity over \(V\) chosen after the spectrum.
+
+\section{What survives in the unrestricted window}\label{sec17}
+
+The following distinction is important. A bounded matrix of returns can still have a large
+normalized trace. The next reduction measures exactly how much of the spectrum of that matrix
+must be controlled.
+
+Use \emph{only first powers} to form the \(P_0\)-square matrix
+\[
+ G_L(t)_{\pi\pi'}=\langle M_t T_\pi f_L,T_{\pi'} f_L\rangle .
+\]
+Every entry is given by the finite sum \eqref{eq57} with the indicated Hecke images. Equation
+\eqref{eq71}, applied to both sides of the spectral multiplier \(m_t/m_0\) defined as zero at
+zeros, gives \(\|G_L(t)\|_{\mathrm{op}}\le C\) uniformly for \emph{all real times}. In fact,
+with the unnormalized Hilbert--Schmidt norm,
+\begin{equation}\label{eq72}
+ \boxed{\displaystyle \|G_L(t)-C_L(t)I\|_{\mathrm{HS}}\le C},\qquad
+ \left|P_0^{-1}\operatorname{tr}G_L(t)-C_L(t)\right|
+                  \le C P_0^{-1/2}.
+\end{equation}
+Indeed the discrepancy at \((\pi,\pi')\), including equal indices, is
+\(\langle M_t f_L,T_{\pi\pi'} f_L\rangle\)
+by \eqref{eq69}. Apply the adjoint of \eqref{eq71} to the contracted vector
+\((m_t/m_0)(P)w_L\), with the symbol evaluated in the shifted parameter. Each product occurs at
+most twice. Cauchy--Schwarz on the diagonal gives the second inequality. No count of spectral
+terms or sign condition on the time oscillations occurs here. Thus arbitrary traceless matrix
+tests of operator norm one, even selected separately at each time, have normalized trace
+pairing \(O(P_0^{-1/2})\) with \(G_L(t)\).
+
+\subsection{A criterion using only the prime eigenvalues}\label{sec17.1}
+
+The same proof works for any joint spectral contraction in place of \(m_t/m_0\), and also
+between two distinct tests by applying \eqref{eq71} at one end and the scalar bound at the
+other. This gives an additional unconditional subspace estimate. For any selection \(S\) of
+joint basis vectors in the unit window, let \(r_S\) be the dimension of the span of their
+\emph{first-prime} vectors \((\lambda_j(\pi))_{\pi\in\mathfrak P}\). Apply \eqref{eq72} with
+the orthogonal projection onto \(S\) as the contraction. The resulting positive matrix has rank
+at most \(r_S\) by its expansion in that basis. On its kernel the discrepancy is exactly the
+scalar \(\|1_S w_L\|_2^2\) in modulus. Consequently
+\begin{equation}\label{eq73}
+ \sup_{\substack{u\in\operatorname{span} S\\\|u\|_2=1}}
+   \mathcal A(u)^2 \lesssim (P_0-r_S)^{-1/2}\qquad(r_S<P_0).
+\end{equation}
+We used the lower bound on \(m_0\) on the unit window. If \(P_0-r_S\ge P_0^\epsilon\), then \eqref{eq53} and
+\(P_0\asymp Y/\log Y\) give every critical gain
+\(0<\eta<\epsilon\beta_d/(400b_F)\). In particular this covers
+any \(P_0-\lceil P_0^\epsilon\rceil\) patterns. The same holds for any number of patterns
+obeying this linear dimension bound. In the other direction, a failure at a sequence of full
+windows forces their first-prime spans to have codimension at most \(\lambda^{o(1)}\) on a
+subsequence.
+
+\subsection{A test at polynomial times}\label{sec17.2}
+
+Let \(T=\lambda^\delta\), and put
+\[
+ H_L=\frac1{2\pi T}\int f(t/T)G_L(t)\,dt,\qquad
+ H_L^{\mathrm{late}}=\frac1{2\pi T}\int_{T^{1/2}\le|t|\le T}
+                                      f(t/T)G_L(t)\,dt .
+\]
+These matrices are Hermitian. The first is positive since it is the Gram matrix for \(B_T^{1/2} T_\pi f_L\). We have
+\begin{equation}\label{eq74}
+ \begin{aligned}
+ &0\le H_L\le C\,1,\qquad
+       \|H_L-H_L^{\mathrm{late}}\|_{\mathrm{op}}\le C T^{-1/2},\\
+ &\left|\langle B_T f_L,f_L\rangle-
+       P_0^{-1}\operatorname{tr} H_L^{\mathrm{late}}\right|
+                 \lesssim P_0^{-1/2}+T^{-1/2}.
+ \end{aligned}
+\end{equation}
+There is also an estimate for every ordered eigenvalue \(\lambda_i\) (counted with
+multiplicity). Write \(c_L=\langle B_T f_L,f_L\rangle\). Integration of \eqref{eq72} gives
+\(\sum_i|\lambda_i(H_L)-c_L|^2\le C\). The eigenvalues of the late matrix differ from those of
+\(H_L\) by at most \(C T^{-1/2}\) by the variational principle. Consequently for every \(u>0\)
+\begin{equation}\label{eq75}
+ \#\{i:|\lambda_i(H_L^{\mathrm{late}})-c_L|>u+C T^{-1/2}\}
+                    \le C/u^2.
+\end{equation}
+In particular the following condition is \emph{necessary and sufficient} for a positive
+critical power on the unrestricted polynomial window of these quaternion quotients. For some
+\(a>0\), uniformly in \(\lambda,L\),
+\begin{equation}\label{eq76}
+ \boxed{\displaystyle
+ \#\{i:\lambda_i(H_L^{\mathrm{late}})>\lambda^{-a}\}
+                           \lesssim P_0\lambda^{-a}.}
+\end{equation}
+Here eigenvalues count multiplicities. If \eqref{eq76} holds, the upper trace estimate follows
+by splitting at that threshold and \eqref{eq60}, \eqref{eq74} give the gain. Conversely
+\eqref{eq60} and \eqref{eq72} imply \(P_0^{-1}\operatorname{tr}
+H_L\lesssim\lambda^{-c}+P_0^{-1/2}\). Count eigenvalues of the positive matrix above half the
+threshold by the trace, using the first line of \eqref{eq74} and choosing \(2a<\min(c,1/(200
+b_F),\delta)\). This proves the reverse direction.
+
+Equivalently, it is enough and necessary that a median eigenvalue of \(H_L^{\mathrm{late}}\) be
+bounded above by a negative power, uniformly. It differs from \(c_L\) by
+\(O(P_0^{-1/2}+T^{-1/2})\) by \eqref{eq75}. More generally the same holds for any fixed
+interior quantile.
+
+One may discard any matrix of rank at most \(P_0\lambda^{-a}\) and bounded norm at a cost
+\(O(\lambda^{-a})\) in normalized trace, even if the matrix is chosen separately for every
+packet and time. The use of the arithmetic translates forces a failure of the critical bound to
+recur in many independent directions. More precisely, on a sequence with \(\langle B_T
+f_L,f_L\rangle\ge\lambda^{-o(1)}\), \eqref{eq75} requires \emph{all but \(O(\lambda^{o(1)})\)}
+eigenvalues of \(H_L^{\mathrm{late}}\) to be at least half the scalar response. Also all but
+\(O(\lambda^{o(1)})\) first-prime diagonal responses of \(H_L\) are at least half the scalar
+response by the integrated square estimate \eqref{eq72}. Theorem~\ref{thmD} already excludes
+concentration of the whole response in a small span of patterns. These are unconditional
+implications. We do not obtain \eqref{eq76} for the full cluster.
+
+\subsection{A finite spectral model}\label{sec17.3}
+
+The distinction between an operator bound and a trace bound
+persists even when all the short-time responses decay. The
+following finite spectral model illustrates this point. It makes
+no assertion of geometric realization.
+
+Let \(P_0\) be as in Section~\ref{sec16}. On the additive group of \(\mathbb F_4^j\) with
+uniform measure take the least \(j\) such that \(4^j-1\ge3P_0\). Identify its character group
+with a vector space of the same size. The nonzero vectors split into triples \(a,b,a+b\), the
+nonzero parts of the one-dimensional \(\mathbb F_4\)-subspaces. For distinct chosen triples set
+\[
+ X_i=(\chi_a+\chi_b)/\sqrt2,\qquad X_i^2-1=\chi_{a+b}.
+\]
+All \(2P_0\) functions are orthonormal and orthogonal to the constant. Multiplication by
+\(X_i\) represents \(T_{\pi_i}\). Define higher powers by \eqref{eq69} and coprime indices by
+products. This gives self-adjoint commuting operators with the required recursion. This small
+model gives the prime and prime-square columns. For the full degree-two estimate \eqref{eq71},
+including the mixed products, we use the following modification for the rest of the
+construction.
+
+Take \(q=2^l\ge\max(4,P_0)\) minimal. Choose uniformly the four coefficients of a polynomial of
+degree at most three over \(\mathbb F_q\), evaluate at distinct points, and project by a
+surjective binary linear map to two bits. Any four evaluations are independent by the
+Vandermonde determinant. Use the two bit characters in the formula for \(X_i\). Then the means
+of \(X_i,X_i^2-1,X_i^3-2X_i,X_i^4-3X_i^2+1\) all vanish. Multiplicativity gives zero for every
+nonidentity product in \eqref{eq70}. The functions \(X_i,\ X_i^2-1,\ X_iX_j\ (i<j)\) are
+orthonormal by four-wise independence. This model has only \(q^4\) atoms.
+
+For a frequency model put \(D=(\log\lambda)^2\), \(b_0=2\pi/D\). Use levels \(s_j=\nu+j b_0\)
+for \(|j b_0|\le\lambda^{1/4}\), each with the preceding probability space. Take the constant
+test of value \(\sqrt{b_0}\) on each. Use the symbol in Section~\ref{sec14} with \(D_\nu=1\).
+Its scalar return is
+\[
+ b_0\sum_j \rho(j b_0)e^{it j b_0}+O_A(\lambda^{-A})
+       =\sum_{l\in\mathbb Z}\widehat\rho(lD-t)+O_A(\lambda^{-A})
+\]
+for each fixed \(A\), uniformly in \(t\). The reflected term and the omitted tails are
+Schwartz-small by absolute summation, and the last equality is Poisson summation. This vanishes
+to every power for \(2t_0\le |t|\le D/2\). All first-prime return matrices equal this scalar
+times the identity exactly when the reflected term is included in the scalar. The full
+discrepancy in \eqref{eq72} vanishes, and the norm bound \eqref{eq71} holds uniformly. Each
+fixed finite multiple of \(\log\lambda\) is covered eventually.
+
+But the central level has squared test mass \(b_0\), and the smoothed test \eqref{eq59} has
+response at least \(b_0\rho(0)^2\) for every \(T\). Its full matrix equals that response times
+the identity. Removing the early times changes the operator norm by \(O(T^{-1/2})\). Thus
+\emph{all} \(P_0\) eigenvalues exceed every fixed inverse power of \(\lambda\) eventually on
+polynomial durations. Condition \eqref{eq76} fails. Even simple spectra can be used by
+perturbing the levels separately on the atoms by distinct shifts of size at most
+\(e^{-\lambda}\). On every fixed polynomial time range the matrix entries change by a rapidly
+decreasing amount by the mean value theorem. The level at the center still lies inside each
+polynomial window after perturbation.
+
+These are tests of the logical implications of the stated operator bounds only. The spatial
+geometry and the full trace formula impose further information.
+
 \paragraph{Scope of the finite checks.}
-The program checks exponent identities in dimensions \(2\)--\(160\),
-\eqref{eq15} on \(24\) block matrices, deletion for all loop-free
-partial functional digraphs on at most six vertices, incidence
-inequalities in finite models, the rule in \eqref{eq36} through
-order \(12\) and real signed forms on eight points. The wave
-estimates, geodesic counting and probability arguments are analytic.
+The companion program checks rational exponent identities and
+the numerical margins in the list estimate. It tests the endpoint
+determinant on block matrices, deletion on all partial functional
+digraphs without loops on at most six vertices, and the integration
+rule through order twelve. It also checks finite examples of the
+signed forms, the moment matrix identity, the mixed logarithmic
+derivative, the local Hecke lattice counts and the Gram and rank
+bounds. These calculations do not establish the geometric,
+analytic or probabilistic estimates, which are proved above.
 
 \section*{Author contributions and use of AI}
 \begingroup
 \hyphenpenalty=10000
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 \par\endgroup
 
 \begingroup
 \small
 \begin{thebibliography}{HSY}
 \setlength{\itemsep}{.38em}
+\bibitem[AGL]{AGL}
+J.-P.~Anker, P.~Germain and T.~L\'eger,
+\href{https://arxiv.org/abs/2306.12827}{Boundedness of spectral projectors
+on hyperbolic surfaces}, arXiv:2306.12827 (2023).
+
 \bibitem[BS1]{BS}
 M.~D.~Blair and C.~D.~Sogge,
 \doi{10.4171/JEMS/564}{On Kakeya--Nikodym averages, \(L^p\)-norms and
@@ -1975,6 +3153,24 @@ bounds for eigenfunctions at the critical exponent in the presence of
 nonpositive curvature}, \emph{Invent. Math.} \textbf{217} (2019),
 no.~2, 703--748.
 
+\bibitem[G]{Germain}
+P.~Germain,
+\href{https://arxiv.org/abs/2306.16981}{\(L^2\) to \(L^p\) bounds
+for spectral projectors on thin intervals in Riemannian manifolds},
+arXiv:2306.16981 (2023).
+
+\bibitem[GWX]{GWX}
+C.~Gao, S.~Wu and Y.~Xi,
+\href{https://arxiv.org/abs/2509.01116}{Sharp microlocal Kakeya--Nikodym
+estimates for eigenfunctions with applications},
+arXiv:2509.01116 (2026).
+
+\bibitem[HH]{HH}
+J.~Hou and X.~Huang,
+\href{https://arxiv.org/abs/2602.05697}{\(L^q\)-norm bounds for arithmetic
+eigenfunctions via microlocal Kakeya--Nikodym estimate},
+arXiv:2602.05697 (2026).
+
 \bibitem[HS]{HS}
 X.~Huang and C.~D.~Sogge,
 \doi{10.1007/s00222-025-01315-2}{Curvature and sharp growth rates of
@@ -1987,11 +3183,38 @@ B.~R.~Hunt, T.~Sauer and J.~A.~Yorke,
 \textquotedblleft almost every\textquotedblright\ on infinite-dimensional spaces},
 \emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{27} (1992), no.~2, 217--238.
 
-\bibitem[PW]{PW}
+\bibitem[IV]{IV}
+M.~Ingremeau and M.~Vogel,
+\href{https://arxiv.org/abs/2403.13739}{Improved \(L^\infty\) bounds for
+eigenfunctions under random perturbations in negative curvature},
+arXiv:2403.13739 (2025).
+
+\bibitem[PR]{PR}
+V.~Platonov and A.~Rapinchuk, \emph{Algebraic Groups and Number Theory},
+Pure and Applied Mathematics \textbf{139}, Academic Press, Boston, 1994.
+
+\bibitem[PW1]{PWsuper}
+Q.~Peng and P.~Wu,
+\doi{10.5281/zenodo.25722528}{Prevalent super-logarithmic Weyl remainder
+bounds in negative curvature}, preprint, Zenodo (2026).
+
+\bibitem[PW2]{PWorb}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/prevalent-sharp-orbital-counting-all-pairs-negative-curvature}{Sharp-cutoff
+orbital counting after pole subtraction for prevalent metrics of variable
+negative curvature}, preprint (2026).
+
+\bibitem[PW3]{PW}
 Q.~Peng and P.~Wu,
 Prevalent power savings in the Weyl remainder on closed negatively
 curved manifolds, preprint, Zenodo (2026),
-\doi{10.5281/zenodo.25726366}{doi:10.5281/zenodo.25726366}.
+\doi{10.5281/zenodo.25727988}{doi:10.5281/zenodo.25727988}.
+
+\bibitem[SW]{SW}
+P.~Sarkar and D.~Winter,
+\doi{10.1112/S0010437X21007600}{Exponential mixing of frame flows for
+convex cocompact hyperbolic manifolds},
+\emph{Compos. Math.} \textbf{157} (2021), no.~12, 2585--2634.
 
 \bibitem[S]{Sogge}
 C.~D.~Sogge,
@@ -1999,10 +3222,18 @@ C.~D.~Sogge,
 spectral clusters for second-order elliptic operators on compact
 manifolds}, \emph{J. Funct. Anal.} \textbf{77} (1988), no.~1, 123--138.
 
+\bibitem[V]{Voight}
+J.~Voight, \doi{10.1007/978-3-030-56694-4}{\emph{Quaternion Algebras}},
+Graduate Texts in Mathematics \textbf{288}, Springer, Cham, 2021.
+
 \bibitem[W]{Whitney}
 H.~Whitney,
 \doi{10.2307/1968482}{Differentiable manifolds},
 \emph{Ann. of Math.} (2) \textbf{37} (1936), no.~3, 645--680.
+
+\bibitem[Zh]{Zhang}
+C.~Zhang, \href{https://arxiv.org/abs/2612.01971}{Sharp logarithmic
+improvements for spectral projections}, arXiv:2612.01971 (2026).
 
 \bibitem[Z]{Zw}
 M.~Zworski, \doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
