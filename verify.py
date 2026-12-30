@@ -38,7 +38,7 @@ def algebra():
         require(-half + 2 * n * sigma < 0 and n * sigma < F(1, 100))
         rho = min(sigma, kappa) / 20
         omega0, mu = rho / 8, rho / 64
-        require(rho / 2 > 2 * omega0 and omega0 - 2 * mu > 0)
+        require(rho / 2 == 4 * omega0 and omega0 - 2 * mu > 0)
         require(-half + 2 * n * sigma + rho / 2 < -F(1, 3))
         for j in range(1, 18):
             q = 2 + (Q - 2) * F(j, 17)
@@ -78,10 +78,14 @@ def algebra():
                 # (16) on a monomial times U_0, then the transport operator.
                 coeff = F(i, i + power)
                 require(coeff * (1 + F(power, i)) == 1)
-    require(-1 + F(1, 8) + 2 * F(1, 8) == -F(5, 8))
+    require(-1 + F(7, 8) == -F(1, 8) < -F(1, 12))
+    require(F(7, 8) - F(3, 4) == F(1, 8))
+    require(F(7, 8) - 2*F(3, 4) == F(-5, 8))
+    require(F(1, 8) - F(3, 4) == F(-5, 8))
+    require(F(7, 8) > F(4, 5))
     require(F(1, 16) + F(1, 32) < F(1, 8))
     require(-F(1, 2) + F(2, 32) < -F(1, 3))
-    require(F(1, 9) > F(1, 10) and F(1, 9) < F(1, 8))
+    require(F(1, 9) > F(1, 10) and F(1, 9) < F(7, 8))
     require(37 * F(1, 9) > 4)
     print("PASS  exponents, tubes, transport and interpolation:", count, "q cases")
 
@@ -165,7 +169,7 @@ def independent_sources():
 
 def weighted_lists():
     # Tiny exact incidence models. These test the Cauchy-Schwarz and
-    # geometric-mean steps of (28), not its geodesic coding estimates.
+    # interpolation steps of (28), not its geodesic coding estimates.
     masks = (1, 2, 4, 3, 5, 6)
     weights = (F(2, 3), F(1, 5), F(1, 4), F(1, 8), F(1, 3), F(1, 7))
     caps = (F(1, 9), F(1), F(1, 6), F(1, 8), F(1, 2), F(1, 5))
@@ -185,7 +189,8 @@ def weighted_lists():
         for repeat_level, group in buckets.items():
             p = sum(w*w for _, w, _ in group)
             pb = sum(v*v for _, _, v in group)
-            require(pb**2 <= p * cap_square)
+            require(pb**2 <= p * cap_square and pb**4 <= p**3 * cap_square)
+            require(pb**10 <= p**9 * cap_square)
             # The enlarged angular cutoff allows marks up to 2. Include
             # mixed marks, zeros and equality in the factor 4**m.
             for marks in ((F(2),) * len(masks), (0, 2, 1, F(3, 2), F(1, 3), 2)):
@@ -194,7 +199,8 @@ def weighted_lists():
                              if m - len(set(a)) == repeat_level)
                 all_marked = sum((w * b)**2 for w, b in zip(weights, marks))**m
                 require(marked <= min(4**m * p, all_marked))
-                require(marked**2 <= 4**m * p * all_marked)
+                require(marked**4 <= (4**m * p)**3 * all_marked)
+                require(marked**10 <= (4**m * p)**9 * all_marked)
                 if min(marks) == 2:
                     require(marked == 4**m * p)
         for a, b in product(buckets.values(), repeat=2):
@@ -289,47 +295,88 @@ def signed_forms():
 def numerical_margins():
     # Only the explicit numerical margins. The implicit fixed-order jet
     # thresholds are mathematical existence statements, not estimates here.
-    rate = F(64 * 100, 10**10)
-    require(rate == F(1, 1562500) < F(1, 10**6))
-    e = F(1, 8)
-    require(5 * F(1, 64) < e)
-    require(F(1, 2) - F(1, 10**6) > F(1, 3))
-    require(F(1, 3) - F(1, 64) > e)
-    require(F(1, 4 * 12 * 3) == F(1, 144))
-    tail = F(1, 576) - 2 * (200 + F(100, 4)) * F(1, 10**6)
-    require(tail == F(463, 360000) > 0)
-    # Weighted interpolation after (28). The worst coefficient is at eps=1.
-    require(2 * (200 + 50) * F(1, 10**6) < F(1, 288))
+    rate = F(7 * 5, 4 * 10**3)
+    require(rate == F(7, 800) < F(1, 112))
+    require(F(2, 7) < F(1, 3))
+    require(F(1, 2) - F(1, 784) > F(29, 60))
+    require(F(29, 60) - F(1, 7) > F(1, 3))
+    require(4-1-2 == 1)  # both deleted intervals strictly shorter than L0
+    eps = F(9, 10)
+    require(eps / (96 + 4*eps) == F(3, 332) > F(1,112))
+    tail = eps / 24 - (4 + eps/6) / 112
+    require(tail == F(1,2240))
+    # Strict inequalities are needed at both ends. Test feasible choices
+    # near the limiting coefficient as well as the displayed default.
+    require(2*(3*(96+4)+1) == 602)
+    for coeff in (F(1,10**6), F(1,1000), F(1,602)-F(1,10**15)):
+        aa = (602*coeff+1)/2
+        bb = (max(aa, F(7,8))+1)/2
+        require(602*coeff < aa < bb < 1 and bb>F(7,8))
+        x = coeff/aa
+        a0 = (100*x+(F(1,2)-x)/3)/2
+        b0 = (2*a0+F(1,2)-x-a0)/2
+        c0 = (b0+a0+F(1,2)-x)/2
+        require(2*a0 < b0 < c0-a0 and c0 < F(1,2)-x)
+        ee = (1+96*x/(a0-4*x))/2
+        require(0 < ee < 1 and x/a0 < ee/(96+4*ee))
+        require(F(-3,2)+bb<0 and 1-bb>0)
     records = 0
     for m in (1, 3, 100, 10**6):
         for j, k in product((0, 1, 17, 999, 10**10), repeat=2):
-            visits = 5*(j+10*m)+k+10*m
-            pieces = m + 2*visits
-            require(5*pieces + 3*m <= 1000*m + 200*(j+k))
-            require(10*j + 3*m + j+m <= 1000*m+100*j)
+            breaks = 20*m+k+2*j+4*m+k
+            pieces = 21*m+breaks
+            require(2*pieces + 3*m <= 120*m+4*j+4*k)
+            require((4*j+4*k+4*k+4*j) == 8*(j+k))
+            extra = max(j-60*m, 0)
+            hj = (extra+11)//12
+            require(extra <= 12*hj < extra+12)
+            require((4*hj+m)*eps/2 <= (4+m)*eps/2 + extra*eps/6)
+            require(-hj*eps/2 <= -eps*extra/24)
             records += 1
-    # Entropy condition at, above and below the finite-regularity threshold.
-    for d in range(2, 70):
-        for k in (d+1, 100*d, 10**10):
-            for factor in (F(1, 2), F(1), F(2)):
-                tau = factor * F(d, k-d)
-                require((d*(1+tau)/k < tau) == (factor > 1))
+    for d in range(2, 161):
+        n, p = d-1, F(d-1, 2)
+        # New fixed-center error margins at the two tube ranges.
+        require(F(1,100)+F(1,20) < p/4)
+        require(-1 + F(1,100) + F(5,8) < -F(1,4))
+        require(-1 + F(2,100) < -F(1,4))
+        # Coefficients in the Abel inversion and the packet estimate.
+        # |S^d|/|S^{d-2}| = 2*pi/(d-1); suppress the common pi.
+        require(2*F(2,d-1)*p/2 == 1)
+        r = F(d+1,d-1)
+        require(n-F(d+1)/r == 0)
+        require(1 - F(d+2,d)/r == F(2,d*(d+1)))
+        if d>=3:
+            for frac in (F(1,4),F(3,4),F(99,100)):
+                beta = frac*F(2,d*(d+1))
+                ell = r*(1-beta)
+                require(F(d+2,d)<ell<r<=2)
+                require((-n+F(d)/ell)*ell/r - n*beta == -1/r)
+        for k in (100*d, 10**10):
+            threshold = F(2*d, 2*k-d)
+            require(threshold < F(d,k-d))
+            require(threshold * (k-9)/d > F(2,3))
+            for factor in (F(1,2),F(1),F(2)):
+                tau = factor*threshold
+                require((1+tau-(k+F(d,2))*tau/d <= 0) == (factor>=1))
     for d in (2, 3):
-        p = F(d-1, 2)
-        n = d-1
-        ell = F(5, 2) if d == 2 else F(7, 4)
+        p, n = F(d-1, 2), d-1
         if d == 3:
             beta = F(1, 8)
             require(beta/200 == F(1, 1600))
             require((1-F(4, 6)*(1-beta))/200 == F(1, 480))
-        if d == 3:
-            require(ell > F(5, 3) and 1-ell/2 == F(1, 8))
+            require(1-F(7,4)/2 == beta)
         for degree in (1, 2, 3, 9, 50, 10**4):
-            y, displacement = F(1, 100*degree), F(1, 8)
-            require(8*y*degree < displacement)
-            require(4*y - p*displacement < 0)
-            require(F(1, 2)-2*displacement == F(1, 4))
-            require(displacement + F(1, 1000) < F(1, 4))
+            lim = F(1,24) if d==2 else F(1,8*degree+6)
+            for y in (F(1,100*degree), lim*F(99,100)):
+                xi = (1/y-1/lim)/8
+                a, b = (6+xi,6+xi) if d==2 else (4*degree+xi,3+xi)
+                require(6 < (d-1)*b)
+                if d==3:
+                    require(8*degree < 2*a)
+                require(2*(a+b)*y < 1 and (a+4/p-F(4,d)+2*b)*y < 1)
+                require(p*(-4/p+F(4,d))+4-4*p/d==0)
+    for d in range(2,161):
+        p, n = F(d-1, 2), d-1
         for kappa in (F(1, 1000), F(1, 20)):
             a = (1-kappa/4-(1-kappa))/2
             u = kappa/16
@@ -352,7 +399,7 @@ def lorentz_rectangles():
     # The four-corner phase identity. Exact differentiation of the rank-one log:
     # derivative = (coefficient of z)/(constant term).
     count = 0
-    for n in (1, 2):
+    for n in (1, 2, 3, 4, 8):
         def direction(t):
             r2 = dot(t, t)
             return (F(1), (1-r2)/(1+r2)) + tuple(2*x/(1+r2) for x in t)
@@ -589,14 +636,25 @@ def four_wise_amplification():
         err = sum((gram[i][j]-2*len(chosen)*int(i == j))**2
                   for i, j in product(range(q), repeat=2))
         require(4*(q-r)*len(chosen)**2 <= err <= 8*n*len(chosen))
+        trace_err = sum(gram[i][i] for i in range(q)) - 2*q*len(chosen)
+        require(trace_err**2 <= q * err)
+        require((q-r)*len(chosen) <= 2*n)
+    # Split into low first-prime energy or a large quadratic vector.
+    for v in range(n):
+        norm2 = sum(col[v]**2 for col in first)//2
+        if 2*norm2 < q:
+            require(2*sum(col[v] for col in second) < -q)
+        else:
+            require(2*sum(col[v]**2 for col in degree2) >=
+                    norm2**2 - 2*norm2 + q)
     # A diagonal toy version of the quantile estimate (75).
     for m in (5, 15, 31, 129):
         scalar = F(4, 7)
         spectrum = sorted(scalar+F((-1)**j, j+1) for j in range(m))
-        require(sum((x-scalar)**2 for x in spectrum) <= 2)
+        require(sum((x-scalar)**2 for x in spectrum) <= 4*scalar)
         for cutoff in (F(1, 20), F(1, 3), F(2, 5)):
             num = sum(abs(x-scalar)>cutoff for x in spectrum)
-            require(num*cutoff**2 <= 2)
+            require(num*cutoff**2 <= 4*scalar)
         require((spectrum[m//2]-scalar)**2*m <= 4)
     print("PASS  all Hecke product columns:", len(cols), "on", n,
           "cubic samples, 11 full matrix discrepancies, 255 rank tests")
